@@ -124,7 +124,7 @@
   #faq > div > div:first-child > aside { order: 2; }
 }
 .pg-swipe-hint { display: none; }
-.pg-swipe-hint { align-items: center; justify-content: center; gap: 6px; margin: -18px 0 -8px; color: #8a84a8; font-size: 13px; font-weight: 600; }
+.pg-swipe-hint { align-items: center; justify-content: center; gap: 6px; margin: -18px 0 -8px; color: #6b6488; font-size: 13px; font-weight: 600; }
 .pg-swipe-hint svg { width: 14px; height: 14px; animation: pg-nudge 1.6s ease-in-out infinite; }
 @keyframes pg-nudge { 50% { transform: translateX(4px); } }
 @media (prefers-reduced-motion: reduce) { .pg-swipe-hint svg { animation: none; } }

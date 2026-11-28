@@ -25,7 +25,7 @@
 .cf-perks li + li svg { background: #65a30d; }
 
 #feedbackForm label { color: #2b2548; font-size: 13.5px; font-weight: 700; }
-#feedbackForm [id$="Hint"], #feedbackForm [data-char-counter] { color: #8a84a8; font-size: 12.5px; }
+#feedbackForm [id$="Hint"], #feedbackForm [data-char-counter] { color: #6b6488; font-size: 12.5px; }
 
 #feedbackForm .cf-input {
   min-height: 52px;

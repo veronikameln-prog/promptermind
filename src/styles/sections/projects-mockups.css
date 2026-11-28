@@ -59,7 +59,7 @@
   font-weight: 800;
 }
 .mk-ava--blue { background: linear-gradient(135deg, #38bdf8, #2563eb); }
-.mk-online { margin-left: auto; color: #16a34a; font-size: 0.8em; font-style: normal; font-weight: 700; }
+.mk-online { margin-left: auto; color: #15803d; font-size: 0.8em; font-style: normal; font-weight: 700; }
 .mk-online::before { content: ""; display: inline-block; width: 0.5em; height: 0.5em; margin-right: 0.35em; border-radius: 50%; background: currentColor; }
 
 .mk-msg { max-width: 82%; padding: 0.55em 0.85em; border-radius: 1em; font-size: 0.95em; }
@@ -91,7 +91,7 @@
   animation: mk-wiggle 4s ease-in-out infinite;
 }
 .mk-logo__name { display: flex; flex-direction: column; font-size: 1.25em; font-weight: 900; letter-spacing: -0.02em; }
-.mk-logo__name small { color: #8a84a8; font-size: 0.55em; font-weight: 600; letter-spacing: 0; }
+.mk-logo__name small { color: #6b6488; font-size: 0.55em; font-weight: 600; letter-spacing: 0; }
 .mk-swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.45em; }
 .mk-swatches i { height: 2.1em; border-radius: 0.6em; background: var(--c); animation: mk-pop 4s ease-in-out infinite; }
 .mk-swatches i:nth-child(2) { animation-delay: 0.15s; }
@@ -115,7 +115,7 @@
 
 /* Вікторина + рейтинг */
 .mk-quiz { gap: 0.5em; width: 62%; margin-right: 22%; }
-.mk-quiz__top { display: flex; justify-content: space-between; color: #8a84a8; font-size: 0.8em; font-weight: 700; }
+.mk-quiz__top { display: flex; justify-content: space-between; color: #6b6488; font-size: 0.8em; font-weight: 700; }
 .mk-timer { padding: 0.1em 0.5em; border-radius: 99px; background: #fef3c7; color: #b45309; }
 .mk-quiz__q { font-size: 1em; font-weight: 800; }
 .mk-opt { display: flex; justify-content: space-between; padding: 0.5em 0.8em; border: 1px solid #ece8f6; border-radius: 0.7em; font-size: 0.9em; font-weight: 600; }
@@ -163,7 +163,7 @@
 .mk-play { width: 0; height: 0; border-top: 0.45em solid transparent; border-bottom: 0.45em solid transparent; border-left: 0.75em solid #15112e; }
 .mk-track { position: relative; flex: 1; height: 0.4em; border-radius: 99px; background: #f1ecff; }
 .mk-track i { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #f97316, #ff5c8a); transform-origin: left; animation: mk-progress 6s linear infinite; }
-.mk-time { color: #8a84a8; font-size: 0.8em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.mk-time { color: #6b6488; font-size: 0.8em; font-weight: 700; font-variant-numeric: tabular-nums; }
 
 /* Сайт-портфоліо */
 .mk-site { gap: 0.7em; width: 80%; padding: 0 0 1em; overflow: hidden; }
@@ -173,7 +173,7 @@
 .mk-site__hero { display: flex; align-items: center; gap: 0.6em; padding: 0 1em; }
 .mk-site__who { display: flex; flex-direction: column; }
 .mk-site__who b { font-weight: 800; }
-.mk-site__who small { color: #8a84a8; font-size: 0.78em; font-weight: 600; }
+.mk-site__who small { color: #6b6488; font-size: 0.78em; font-weight: 600; }
 .mk-site__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45em; padding: 0 1em; }
 .mk-site__grid i { aspect-ratio: 16 / 9; border-radius: 0.55em; background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 55%, #fff)); animation: mk-pop 5s ease-in-out infinite; }
 .mk-site__grid i:nth-child(2) { animation-delay: 0.1s; }
@@ -182,7 +182,7 @@
 .mk-site__grid i:nth-child(5) { animation-delay: 0.4s; }
 .mk-site__grid i:nth-child(6) { animation-delay: 0.5s; }
 .mk-site__review { margin: 0 1em !important; padding: 0.5em 0.7em; border-radius: 0.7em; background: #f7fee7; color: #3f6212; font-size: 0.82em; font-weight: 700; }
-.mk-site__review span { color: #f59e0b; letter-spacing: 0.05em; }
+.mk-site__review span { color: #b45309; letter-spacing: 0.05em; }
 
 /* Наліпки поверх сцени */
 .mk-sticker {
@@ -277,7 +277,7 @@
 .pj-tab { flex-direction: row; gap: 10px; min-height: 52px; padding: 8px 12px; border-radius: 13px; color: #5b4f96; }
 .pj-tab:hover { color: #6b2fff; }
 .pj-tab[aria-selected="true"] { color: #15112e; }
-.pj-tab__num { display: grid; flex: none; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #d9ceff; color: #6b2fff; font-size: 13px; font-weight: 800; letter-spacing: 0; text-transform: none; opacity: 1; transition: background-color 0.3s ease, color 0.3s ease; }
+.pj-tab__num { display: grid; flex: none; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #d9ceff; color: #5a1fe6; font-size: 13px; font-weight: 800; letter-spacing: 0; text-transform: none; opacity: 1; transition: background-color 0.3s ease, color 0.3s ease; }
 .pj-tab[aria-selected="true"] .pj-tab__num { background: linear-gradient(135deg, #6b2fff, #3b82f6); color: #fff; }
 .pj-tab__title { font-size: 14px; text-align: left; }
 .pj-tab__meta, .pj-tab[aria-selected="true"] .pj-tab__meta { display: none; }

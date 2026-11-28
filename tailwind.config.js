@@ -6,6 +6,8 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        // gray-500 трохи темніший за стандартний #6b7280: на світло-фіолетовому фоні дає контраст 4.9:1 (WCAG AA)
+        gray: { 500: '#656c7a' },
         brand: {
           DEFAULT: '#6b2fff',
           light: '#7b3ff5',
