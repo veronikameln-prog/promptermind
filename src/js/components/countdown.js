@@ -1,15 +1,25 @@
 /* Таймер зворотного відліку:
-   <div data-countdown="2026-11-22T10:00:00+02:00"> з полями data-countdown-days/hours/minutes/seconds */
+   <div data-countdown="2027-03-21T10:00:00+02:00" data-countdown-end="2027-03-21T17:00:00+02:00">
+   з полями data-countdown-days/hours/minutes/seconds і підписом data-countdown-label.
+   Коли подія почалась або минула, цифри ховаються, а підпис каже, що відбувається. */
 
 import { qs } from '../core/dom.js';
 import { pad2 } from '../utils/format.js';
-import { timeLeft } from '../domain/countdown.js';
+import { timeLeft, eventPhase } from '../domain/countdown.js';
+
+const PHASE_TEXT = {
+  live: 'Інтенсив уже триває!',
+  past: 'Інтенсив відбувся. Анонс наступного — незабаром'
+};
 
 export function initCountdown() {
   const box = qs('[data-countdown]');
   if (!box) return;
 
-  const target = new Date(box.dataset.countdown).getTime();
+  const start = new Date(box.dataset.countdown).getTime();
+  const end = box.dataset.countdownEnd ? new Date(box.dataset.countdownEnd).getTime() : start;
+  const label = qs('[data-countdown-label]', box);
+  const list = qs('[data-countdown-days]', box)?.closest('ul');
   const parts = {
     days: qs('[data-countdown-days]', box),
     hours: qs('[data-countdown-hours]', box),
@@ -19,13 +29,23 @@ export function initCountdown() {
   let timer = 0;
 
   function tick() {
-    const left = timeLeft(target);
+    const phase = eventPhase(start, end);
+    if (phase !== 'upcoming') {
+      if (label) label.textContent = PHASE_TEXT[phase];
+      // display задаємо явно: клас .grid у Tailwind перебиває атрибут hidden
+      if (list) list.style.display = 'none';
+      box.dataset.phase = phase;
+      // поки інтенсив триває, раз на хвилину перевіряємо, чи він уже завершився
+      clearInterval(timer);
+      if (phase === 'live') timer = setInterval(tick, 60000);
+      return;
+    }
+    const left = timeLeft(start);
     Object.keys(parts).forEach((key) => {
       parts[key].textContent = pad2(left[key]);
     });
-    if (left.done) clearInterval(timer);
   }
 
   tick();
-  timer = setInterval(tick, 1000);
+  if (eventPhase(start, end) === 'upcoming') timer = setInterval(tick, 1000);
 }

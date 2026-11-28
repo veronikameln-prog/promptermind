@@ -101,7 +101,7 @@
   #comparison thead th:first-child { background: #fff; }
 
   /* Контакти під формою: три компактні кнопки в один ряд */
-  #contact ul[aria-label="Способи зв'язку"] { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  #contact ul[aria-label="Способи зв'язку"] { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   #contact ul[aria-label="Способи зв'язку"] > li:last-child { grid-column: 1 / -1; justify-content: center; }
   #contact ul[aria-label="Способи зв'язку"] a.group { flex-direction: column; gap: 10px; padding: 14px 6px 12px; text-align: center; border-radius: 20px; }
   #contact ul[aria-label="Способи зв'язку"] a.group > span.flex-1 > span:not(:first-child),

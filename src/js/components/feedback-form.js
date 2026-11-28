@@ -133,7 +133,7 @@ export function initFeedbackForm() {
 
   function openThanks(name) {
     if (!modal || typeof modal.showModal !== 'function') {
-      window.alert('Форма успішно пройшла клієнтську валідацію. Демонстрація надсилання.');
+      window.alert('Дякуємо! Це демо-проєкт для портфоліо, тож заявка нікуди не надсилається.');
       return;
     }
     qs('[data-feedback-name]', modal).textContent = name ? ', ' + name : '';

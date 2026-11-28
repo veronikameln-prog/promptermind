@@ -1,9 +1,10 @@
-/* Інформер погоди на день інтенсиву: <aside data-weather="2026-11-22">.
+/* Інформер погоди на день інтенсиву: <aside data-weather="2027-03-21">.
    Дані приносить services/weather-api.js; тут — лише виведення на сторінку. */
 
 import { qs } from '../core/dom.js';
 import { formatTemp } from '../utils/format.js';
 import { fetchEventWeather, FORECAST_DAYS, SOURCES } from '../services/weather-api.js';
+import { kyivDay } from '../domain/countdown.js';
 
 const formatDay = (isoDay) =>
   new Intl.DateTimeFormat('uk-UA', { day: 'numeric', month: 'long', timeZone: 'Europe/Kyiv' }).format(new Date(isoDay + 'T12:00:00Z'));
@@ -29,7 +30,11 @@ export function initWeatherWidget() {
       el.note.textContent = 'Прогноз на ' + dayLabel + ' — день інтенсиву.';
     } else {
       el.desc.textContent = weather.description + ' зараз';
-      el.note.textContent = weather.source === SOURCES.openMeteo
+      // рядки 'YYYY-MM-DD' порівнюються як дати
+      const isPast = day < kyivDay();
+      el.note.textContent = isPast
+        ? 'Інтенсив ' + dayLabel + ' уже відбувся — це поточна погода у Львові.'
+        : weather.source === SOURCES.openMeteo
         ? 'Прогноз на ' + dayLabel + ' з\'явиться за ' + FORECAST_DAYS + ' днів до інтенсиву.'
         : 'Прогноз на ' + dayLabel + ' з\'явиться ближче до інтенсиву.';
     }
