@@ -60,9 +60,9 @@
   /* Перший екран: текст заходить на картинку. Обличчя робота лишається відкритим (бейдж — одразу під ним),
      а заголовок лягає на ноутбук і руки робота, які плавно розчиняються у фоні (маска) — текст читається */
   .hero-scene {
-    height: 310px;
-    -webkit-mask-image: linear-gradient(180deg, #000 180px, rgba(0, 0, 0, 0.45) 240px, transparent 305px);
-    mask-image: linear-gradient(180deg, #000 180px, rgba(0, 0, 0, 0.45) 240px, transparent 305px);
+    height: 290px; /* від висоти залежить розмір робота: вища сцена — більший робот, і бейдж заходить на обличчя */
+    -webkit-mask-image: linear-gradient(180deg, #000 175px, rgba(0, 0, 0, 0.45) 230px, transparent 288px);
+    mask-image: linear-gradient(180deg, #000 175px, rgba(0, 0, 0, 0.45) 230px, transparent 288px);
   }
   #top { padding-top: 165px; }
   /* На найвужчих екранах робот трохи більший — бейдж опускаємо, щоб не заходив на обличчя */
