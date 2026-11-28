@@ -129,7 +129,7 @@
       <!-- Hero-сцена з окремих шарів (кільце, стіл, робот, антени, ноутбук, картки, кубики) поверх CSS-фону.
            Шари — звичайні <img>, анімації — лише transform/opacity: браузер передає їх відеокарті, тож рух плавний
            навіть на телефонах і в Safari. Координати шарів — у системі 1672×941 (оригінальна ілюстрація),
-           переводяться у відсотки через CSS-змінні --x/--y/--w/--h. Сцена з'являється цілою, коли всі шари завантажені (src/js/components/hero-scene.js). -->
+           переводяться у відсотки через CSS-змінні --x/--y/--w/--h. Сцена видима одразу; фон і робот завантажуються першочергово (preload у head). -->
       <div class="hero-scene" aria-hidden="true">
         <div class="hero-art" data-hero-art>
           <!-- Кільце: ледь погойдується, по ньому біжить відблиск — світла смужка по центральній лінії кільця
@@ -145,7 +145,7 @@
                   <defs>
                     <filter id="ring-blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4.5"/></filter>
                     <mask id="ring-shape" mask-type="alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="1030" height="478">
-                      <image href="assets/images/hero/layers/ring.webp" width="1030" height="478"/>
+                      <image href="assets/images/hero/layers/ring-m.webp" width="1030" height="478"/>
                     </mask>
                   </defs>
                   <g mask="url(#ring-shape)">

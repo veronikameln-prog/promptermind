@@ -3,7 +3,6 @@
 
 import { boot } from '../core/boot.js';
 import { layoutComponents } from './layout.js';
-import { initHeroScene } from '../components/hero-scene.js';
 import { initHeroParallax } from '../components/hero-parallax.js';
 import { initStatCounters } from '../components/stat-counters.js';
 import { initTicker } from '../components/ticker.js';
@@ -17,7 +16,6 @@ import { initFeedbackForm } from '../components/feedback-form.js';
 import { initWorksSlider, initGallery, initHeroTyped } from '../components/plugins.js';
 
 boot([
-  initHeroScene,
   ...layoutComponents,
   initHeroParallax,
   initHeroTyped,

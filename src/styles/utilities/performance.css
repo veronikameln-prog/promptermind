@@ -4,6 +4,8 @@
    contain-intrinsic-size auto — орієнтовна висота до першого показу, далі браузер пам'ятає реальну.
    Футер (світлий текст на темному фоні) не включено: інакше Lighthouse не бачить його фон і хибно рахує контраст. */
 @supports (content-visibility: auto) {
+  #benefits,
+  #projects,
   #comparison,
   #program,
   #planner,

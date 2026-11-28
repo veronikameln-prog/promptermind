@@ -23,5 +23,8 @@ export function initScrollHeader() {
     window.requestAnimationFrame(update);
   }, { passive: true });
 
-  update();
+  // На старті не читаємо scrollHeight (це змусило б браузер рахувати розкладку всієї сторінки до першого кадру):
+  // тінь ставимо одразу, а смужку прогресу — лише якщо сторінку відкрито не з самого верху.
+  header.dataset.scrolled = String(window.scrollY > 8);
+  if (window.scrollY > 0) window.requestAnimationFrame(update);
 }
