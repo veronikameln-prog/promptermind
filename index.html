@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Montserrat:wght@500;600;700;800&family=Roboto:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Montserrat:wght@500;600;700;800&family=Roboto:wght@400;500&display=swap"></noscript>
   <!-- Стилі: один зібраний файл — Tailwind + Swiper/Fancybox + власні стилі (src/styles/). Збирання: npm run build:css -->
-  <link rel="stylesheet" href="css/main.css?v=20261129c">
+  <link rel="stylesheet" href="css/main.css?v=20261129d">
   <!-- JS плагінів вантажиться з jsDelivr (кінець body, defer) — з'єднання встановлюється заздалегідь -->
 </head>
 <body class="bg-white font-body text-gray-900 antialiased">
@@ -1275,6 +1275,8 @@
           </header>
 
           <form class="relative grid grid-cols-1 gap-x-5 gap-y-5 md:grid-cols-2" id="feedbackForm" action="#" method="post" novalidate aria-labelledby="contact-title" data-feedback-form>
+            <!-- Пастка для ботів: людина цього поля не бачить, бот заповнює — сервер таку заявку тихо відкидає -->
+            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
             <!-- Ім'я -->
             <div class="flex flex-col gap-1.5">
               <label class="font-heading text-sm font-semibold text-gray-900" for="username">Ім'я <span class="text-red-600" aria-hidden="true">*</span></label>
@@ -1600,6 +1602,7 @@
           <input class="mt-0.5 h-5 w-5 shrink-0 accent-[#65a30d]" name="consent" type="checkbox" required>
           Погоджуюсь на обробку контактних даних для зв'язку щодо навчання
         </label>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
         <p class="min-h-[1.25em] text-sm font-medium text-red-600" id="lead-error" role="alert" data-lead-error></p>
         <button class="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-[14px] border-2 border-cta-ink shadow-[5px_5px_0_#1a2e05] transition-[transform,box-shadow] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_#1a2e05] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[2px_2px_0_#1a2e05] bg-cta px-6 font-heading text-base font-bold text-cta-ink focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent" type="submit" value="send">Надіслати заявку</button>
       </div>
@@ -1607,7 +1610,7 @@
       <div class="flex flex-col items-center gap-4 py-4 text-center [&[hidden]]:hidden" data-lead-success hidden>
         <span class="flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-green-600" aria-hidden="true"><svg class="h-9 w-9"><use href="#icon-check"></use></svg></span>
         <p class="font-heading text-xl font-extrabold">Заявку прийнято!</p>
-        <p class="rounded-xl bg-brand-100 px-4 py-2.5 text-sm text-gray-700">Це демо-проєкт для портфоліо, тож заявка нікуди не надсилається.</p>
+        <p class="rounded-xl bg-brand-100 px-4 py-2.5 text-sm text-gray-700">Наставник напише тобі протягом робочого дня й підбере зручний час.</p>
         <button class="inline-flex min-h-12 items-center justify-center rounded-2xl border-2 border-brand px-6 font-heading font-semibold text-brand transition hover:bg-violet-100" type="button" data-lead-close>Закрити</button>
       </div>
     </form>
@@ -1617,14 +1620,14 @@
        <dialog> + showModal(): браузер сам блокує контент під вікном (inert), закриває по Esc
        і малює затемнення через ::backdrop (Tailwind-варіант backdrop:).
        Клік по затемненню закриває вікно; клік усередині картки — ні, бо ціль кліку тоді не сам <dialog>, а його вміст.
-       Реального надсилання на сервер немає — текст прямо про це каже. -->
+       Показується лише після того, як сервер прийняв заявку (src/js/components/feedback-form.js). -->
   <dialog class="m-auto w-[calc(100%-32px)] max-w-md rounded-3xl bg-white p-0 text-gray-900 shadow-lift backdrop:bg-gray-950/60 backdrop:backdrop-blur-sm" id="feedbackModal" aria-labelledby="feedbackModalTitle" aria-describedby="feedbackModalText" data-feedback-modal>
     <div class="flex flex-col items-center gap-4 px-6 pb-6 pt-8 text-center md:px-8">
       <span class="flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-green-600" aria-hidden="true"><svg class="h-9 w-9"><use href="#icon-check"></use></svg></span>
       <h2 class="font-heading text-2xl font-extrabold leading-tight" id="feedbackModalTitle">Дякуємо<span data-feedback-name></span>!</h2>
       <div class="flex flex-col gap-2" id="feedbackModalText">
-        <p class="text-[15px] leading-relaxed text-gray-600">Усі поля заповнено правильно — заявку сформовано.</p>
-        <p class="rounded-xl bg-brand-100 px-4 py-2.5 text-sm text-gray-700">Це демо-проєкт для портфоліо, тож заявка нікуди не надсилається.</p>
+        <p class="text-[15px] leading-relaxed text-gray-600">Заявку отримано.</p>
+        <p class="rounded-xl bg-brand-100 px-4 py-2.5 text-sm text-gray-700">Відповімо на email або зателефонуємо протягом робочого дня.</p>
       </div>
       <button class="mt-2 inline-flex min-h-12 w-full items-center justify-center rounded-2xl bg-brand px-6 font-heading font-semibold text-white transition duration-200 hover:bg-brand-light focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-auto" type="button" data-feedback-close>Закрити</button>
     </div>
@@ -1632,6 +1635,6 @@
 
   <!-- Скрипти плагінів через CDN — у кінці body з defer. Модуль сторінки (type="module" теж відкладений)
        виконується після них, тож Swiper / Fancybox / Typed уже доступні. Уся логіка — у src/js/ -->
-  <script type="module" src="src/js/pages/home.js?v=20261129c"></script>
+  <script type="module" src="src/js/pages/home.js?v=20261129d"></script>
 </body>
 </html>

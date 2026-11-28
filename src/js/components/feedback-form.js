@@ -3,13 +3,16 @@
    - відкрили форму — помилок немає;
    - вводимо — поле стає «успішним», щойно значення правильне; показану помилку оновлюємо;
    - залишили поле (blur) — фінальна перевірка цього поля;
-   - submit — перевірка всіх полів, імітація надсилання, модальне вікно, очищення.
+   - submit — перевірка всіх полів, надсилання на API (services/leads-api.js), модальне вікно, очищення.
+   Сервер перевіряє ті самі правила ще раз; його помилки полів показуємо біля відповідних полів.
    Вигляд станів поля (рамка, іконка) — у CSS за атрибутом data-state="normal|error|success". */
 
 import { qs } from '../core/dom.js';
 import { rules, normalizeSpaces, autoFixPhone, LIMITS } from '../domain/validation.js';
+import { sendLead, SLOW_AFTER_MS } from '../services/leads-api.js';
 
-const SUBMIT_DELAY = 600; // мс — імітація запиту
+// Назви полів у відповіді сервера → поля форми
+const SERVER_FIELDS = { name: 'username', email: 'email', phone: 'phone', message: 'message', agreement: 'agreement' };
 
 export function initFeedbackForm() {
   const form = document.getElementById('feedbackForm');
@@ -22,6 +25,8 @@ export function initFeedbackForm() {
     message: form.elements.message,
     agreement: form.elements.agreement
   };
+  const topic = form.elements.topic;
+  const honeypot = form.elements.website; // пастка для ботів — людина її не бачить
   // Яке правило перевіряє яке поле
   const check = {
     username: () => rules.name(fields.username.value),
@@ -133,7 +138,7 @@ export function initFeedbackForm() {
 
   function openThanks(name) {
     if (!modal || typeof modal.showModal !== 'function') {
-      window.alert('Дякуємо! Це демо-проєкт для портфоліо, тож заявка нікуди не надсилається.');
+      window.alert('Дякуємо! Заявку отримано — ми зв\'яжемося з тобою найближчим часом.');
       return;
     }
     qs('[data-feedback-name]', modal).textContent = name ? ', ' + name : '';
@@ -159,15 +164,42 @@ export function initFeedbackForm() {
       return;
     }
 
-    // Усі поля валідні: імітуємо коротке надсилання, очищаємо форму і показуємо подяку
-    setSubmitting(true);
-    const name = fields.username.value.split(' ')[0];
-    window.setTimeout(() => {
-      resetForm();
-      setSubmitting(false);
-      openThanks(name);
-    }, SUBMIT_DELAY);
+    // Усі поля валідні: надсилаємо на сервер; після успіху очищаємо форму й показуємо подяку
+    submit();
   });
+
+  async function submit() {
+    setSubmitting(true);
+    status.textContent = '';
+    const name = fields.username.value.split(' ')[0];
+    // Сервер міг заснути — через кілька секунд пояснюємо, чому довго
+    const slowTimer = window.setTimeout(() => {
+      status.textContent = 'Сервер прокидається після перерви — це може зайняти до хвилини…';
+    }, SLOW_AFTER_MS);
+
+    try {
+      await sendLead({
+        type: 'question',
+        name: fields.username.value,
+        email: fields.email.value.trim(),
+        phone: fields.phone.value,
+        topic: topic.value,
+        message: fields.message.value.trim(),
+        agreement: fields.agreement.checked,
+        website: honeypot ? honeypot.value : ''
+      });
+      resetForm();
+      openThanks(name);
+    } catch (error) {
+      const invalid = Object.entries(error.fields || {}).filter(([key]) => SERVER_FIELDS[key]);
+      invalid.forEach(([key, message]) => setState(fields[SERVER_FIELDS[key]], 'error', message));
+      status.textContent = 'Форму не надіслано: ' + error.message;
+      if (invalid.length) fields[SERVER_FIELDS[invalid[0][0]]].focus();
+    } finally {
+      window.clearTimeout(slowTimer);
+      setSubmitting(false);
+    }
+  }
 
   /* ---------- Вікно подяки ---------- */
   if (modal) {

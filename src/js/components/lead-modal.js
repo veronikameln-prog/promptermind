@@ -2,12 +2,30 @@
    Кнопки з data-lead="trial|consult|project|order" відкривають його замість переходу до #contact.
    data-lead-module / data-lead-project підставляють вибір у форму; data-lead="order" показує
    весь план навчання — його беремо прямо зі стору курсу.
-   На статичному сайті заявка нікуди не надсилається — у продакшені тут буде fetch на сервер. */
+   Заявка йде на API (services/leads-api.js) як type: 'trial'; для «Оформлення курсу» додаємо план —
+   сервер сам перераховує ціну, тож суму з браузера не довіряємо й не надсилаємо. */
 
 import { qs, qsa, cloneTemplate } from '../core/dom.js';
 import { rules, normalizePhone } from '../domain/validation.js';
-import { selectPlan } from '../store/course-store.js';
+import { courseStore, selectPlan } from '../store/course-store.js';
 import { orderSummaryRows } from '../domain/plan-summary.js';
+import { sendLead, SLOW_AFTER_MS } from '../services/leads-api.js';
+
+// Порядок опцій у <select> → значення для API
+const WHO = ['student', 'parent'];
+const MODULES = ['unknown', 'start', 'bots', 'prompting'];
+
+/** План з калькулятора у форматі API: лише те, що обрав користувач */
+function planPayload() {
+  const state = courseStore.getState();
+  return {
+    modules: state.modules,
+    lessonsPerWeek: state.lessonsPerWeek.raw,
+    students: state.students.raw,
+    extras: Object.keys(state.extras).filter((key) => state.extras[key]),
+    promoCode: state.promoCode || undefined
+  };
+}
 
 const COPY = Object.freeze({
   trial: { badge: 'Безкоштовно', title: 'Запис на пробний урок', text: 'Наставник напише протягом робочого дня й підбере зручний час.' },
@@ -34,10 +52,16 @@ export function initLeadModal() {
     name: form.elements.name,
     contact: form.elements.contact,
     module: form.elements.module,
-    consent: form.elements.consent
+    consent: form.elements.consent,
+    who: form.elements.who,
+    age: form.elements.age,
+    honeypot: form.elements.website,
+    submit: qs('[type="submit"]', form)
   };
 
   let opener = null;
+  let withPlan = false; // заявка «Оформлення курсу» — надсилаємо план
+  let isSubmitting = false;
 
   function renderSummary(rows) {
     el.summary.replaceChildren(...rows.map(([label, value]) => {
@@ -74,6 +98,7 @@ export function initLeadModal() {
     renderSummary(content.rows);
     selectModule(content.module);
     el.moduleField.hidden = content.type === 'order'; // модулі вже обрано в плані
+    withPlan = content.type === 'order' && content.rows.length > 0;
 
     el.fields.hidden = false;
     el.success.hidden = true;
@@ -126,11 +151,53 @@ export function initLeadModal() {
     el.contact.removeAttribute('aria-invalid');
     const consentError = rules.consent(el.consent.checked);
     if (consentError) return fail(el.consent, consentError);
+    if (isSubmitting) return; // захист від повторного натискання
 
-    el.fields.hidden = true;
-    el.summary.hidden = true;
-    el.success.hidden = false;
-    form.reset();
-    qs('[data-lead-close]', el.success).focus();
+    send();
   });
+
+  function setSubmitting(busy) {
+    isSubmitting = busy;
+    el.submit.disabled = busy;
+    el.submit.textContent = busy ? 'Надсилаємо…' : 'Надіслати заявку';
+    if (busy) el.submit.setAttribute('aria-busy', 'true');
+    else el.submit.removeAttribute('aria-busy');
+  }
+
+  async function send() {
+    setSubmitting(true);
+    el.error.textContent = '';
+    const slowTimer = window.setTimeout(() => {
+      el.error.textContent = 'Сервер прокидається після перерви — це може зайняти до хвилини…';
+    }, SLOW_AFTER_MS);
+
+    try {
+      await sendLead({
+        type: 'trial',
+        name: el.name.value,
+        who: WHO[el.who.selectedIndex] || 'student',
+        age: el.age.value,
+        contact: el.contact.value.trim(),
+        module: withPlan ? 'unknown' : MODULES[el.module.selectedIndex] || 'unknown',
+        consent: el.consent.checked,
+        plan: withPlan ? planPayload() : undefined,
+        website: el.honeypot ? el.honeypot.value : ''
+      });
+      el.error.textContent = '';
+      el.fields.hidden = true;
+      el.summary.hidden = true;
+      el.success.hidden = false;
+      form.reset();
+      qs('[data-lead-close]', el.success).focus();
+    } catch (error) {
+      const fieldErrors = error.fields || {};
+      const target = fieldErrors.name ? el.name : fieldErrors.contact ? el.contact : null;
+      const first = Object.values(fieldErrors)[0];
+      if (target) fail(target, fieldErrors.name || fieldErrors.contact);
+      else el.error.textContent = first ? 'Не вдалося надіслати: ' + first : error.message;
+    } finally {
+      window.clearTimeout(slowTimer);
+      setSubmitting(false);
+    }
+  }
 }
