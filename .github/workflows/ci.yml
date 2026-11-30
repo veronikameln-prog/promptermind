@@ -1,0 +1,44 @@
+# Перевірка коду на кожен push і pull request. Сайт публікує GitHub Pages сам (гілка main),
+# а цей workflow лише ловить помилки до того, як їх побачать відвідувачі.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch: # ручний запуск із вкладки Actions
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Встановити залежності
+        run: npm ci
+
+      - name: Юніт-тести (ціни, валідація, форматування, адмінка)
+        run: npm test
+
+      - name: Імпорти модулів і скрипти сторінок на місці
+        run: npm run check
+
+      - name: CSS зібраний і закомічений
+        # GitHub Pages віддає css/main.css як є — якщо забули npm run build:css, стилі на сайті застаріють
+        run: |
+          npm run build:css
+          git diff --exit-code --stat css/main.css || { echo "::error::css/main.css застарів — запусти npm run build:css і закоміть"; exit 1; }
+
+      - name: Без інлайн-скриптів і Tailwind CDN
+        run: |
+          ! grep -nE '<script>|style="' index.html intensive.html legal.html 404.html || { echo "::error::Інлайн-скрипти чи стилі мають бути у src/"; exit 1; }
+          ! grep -q "cdn.tailwindcss.com" *.html || { echo "::error::Знайдено Tailwind Play CDN"; exit 1; }

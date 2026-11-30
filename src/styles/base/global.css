@@ -4,3 +4,7 @@ body {
   overscroll-behavior: none;
 }
 
+/* Секція, у яку перейшли за якорем, отримує фокус програмно (tabindex="-1") — рамка тут не потрібна */
+section[tabindex="-1"]:focus {
+  outline: none;
+}

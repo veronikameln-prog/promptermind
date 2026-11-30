@@ -35,7 +35,7 @@ export const PROMO_CODES = Object.freeze({
   START10: Object.freeze({ type: 'percent', value: 10, description: '−10 % на навчання' }),
   FRIEND15: Object.freeze({ type: 'percent', value: 15, description: '−15 % за запрошенням друга' }),
   DUO20: Object.freeze({ type: 'percent', value: 20, minModules: 2, description: '−20 % при виборі від 2 модулів' }),
-  MINUS500: Object.freeze({ type: 'fixed', value: 500, minSubtotal: 2000, description: '−500 ₴ при замовленні від 2 000 ₴' })
+  MINUS500: Object.freeze({ type: 'fixed', value: 500, minSubtotal: 2000, description: '−500 ₴ при замовленні від 2 000 ₴' })
 });
 
 export const isPromoCode = (code) => Object.prototype.hasOwnProperty.call(PROMO_CODES, code);

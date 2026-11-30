@@ -5,8 +5,9 @@
    - помилки сервера (місця скінчились, контакт уже зареєстровано) показуємо людським текстом. */
 
 import { qs } from '../core/dom.js';
-import { rules, normalizePhone } from '../domain/validation.js';
-import { getEvent, registerForEvent, SLOW_AFTER_MS } from '../services/api.js';
+import { createSubmitter, SLOW_SERVER_MESSAGE } from '../core/submit.js';
+import { checkShortForm } from '../domain/validation.js';
+import { getEvent, registerForEvent } from '../services/api.js';
 import { plural } from '../utils/format.js';
 
 const seatsText = (n) => 'Залишилось ' + n + ' ' + plural(n, 'місце', 'місця', 'місць');
@@ -27,7 +28,6 @@ export function initEventRegistration() {
     contact: form.elements.contact,
     consent: form.elements.consent
   };
-  let isSubmitting = false;
 
   function close(message) {
     form.hidden = true;
@@ -63,38 +63,32 @@ export function initEventRegistration() {
     el.error.textContent = '';
   }));
 
-  function setSubmitting(busy) {
-    isSubmitting = busy;
-    el.submit.disabled = busy;
-    el.label.textContent = busy ? 'Надсилаємо…' : 'Зареєструватися';
-    if (busy) el.submit.setAttribute('aria-busy', 'true');
-    else el.submit.removeAttribute('aria-busy');
-  }
+  const submitter = createSubmitter({
+    button: el.submit,
+    label: el.label,
+    idleText: 'Зареєструватися',
+    onSlow: () => { el.error.textContent = SLOW_SERVER_MESSAGE; }
+  });
 
-  form.addEventListener('submit', async (event) => {
+  form.addEventListener('submit', (event) => {
     event.preventDefault();
-    if (isSubmitting) return;
+    if (submitter.busy) return;
 
-    const nameError = rules.name(el.name.value);
-    if (nameError) return fail(el.name, nameError);
-    const contactError = rules.contact(el.contact.value);
-    if (contactError) return fail(el.contact, contactError);
-    if (!el.contact.value.trim().startsWith('@')) el.contact.value = normalizePhone(el.contact.value);
-    const consentError = rules.consent(el.consent.checked);
-    if (consentError) return fail(el.consent, consentError);
-
-    setSubmitting(true);
+    const checked = checkShortForm({ name: el.name.value, contact: el.contact.value, consent: el.consent.checked });
+    if (checked.field) return fail(el[checked.field], checked.message);
+    el.contact.value = checked.contact;
     el.error.textContent = '';
-    const slowTimer = window.setTimeout(() => {
-      el.error.textContent = 'Сервер прокидається після перерви — це може зайняти до хвилини…';
-    }, SLOW_AFTER_MS);
 
+    submitter.run(register);
+  });
+
+  async function register() {
     try {
       const result = await registerForEvent(slug, {
         name: el.name.value,
         age: form.elements.age.value,
         who: form.elements.who.value,
-        contact: el.contact.value.trim(),
+        contact: el.contact.value,
         consent: el.consent.checked,
         website: form.elements.website ? form.elements.website.value : ''
       });
@@ -111,9 +105,6 @@ export function initEventRegistration() {
       if (fields.contact || error.code === 'ALREADY_REGISTERED') return fail(el.contact, fields.contact || error.message);
       const first = Object.values(fields)[0];
       fail(null, first ? 'Не вдалося надіслати: ' + first : error.message);
-    } finally {
-      window.clearTimeout(slowTimer);
-      setSubmitting(false);
     }
-  });
+  }
 }

@@ -89,6 +89,20 @@ export const rules = Object.freeze({
   }
 });
 
+/** Коротка форма «ім'я + Telegram/телефон + згода» (вікно заявки й реєстрація на інтенсив).
+ *  Перевіряє поля по черзі, як їх бачить людина. Повертає першу помилку { field, message }
+ *  або { contact } — контакт, приведений до +380…, якщо це телефон. */
+export function checkShortForm({ name, contact, consent }) {
+  const nameError = rules.name(name);
+  if (nameError) return { field: 'name', message: nameError };
+  const contactError = rules.contact(contact);
+  if (contactError) return { field: 'contact', message: contactError };
+  const consentError = rules.consent(consent);
+  if (consentError) return { field: 'consent', message: consentError };
+  const value = contact.trim();
+  return { contact: value.startsWith('@') ? value : normalizePhone(value) };
+}
+
 /** Телефон, який можна безпечно виправити автоматично: повертає +380… або null */
 export function autoFixPhone(raw) {
   const fixed = normalizePhone(raw);

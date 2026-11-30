@@ -9,7 +9,8 @@
 
 import { qs } from '../core/dom.js';
 import { rules, normalizeSpaces, autoFixPhone, LIMITS } from '../domain/validation.js';
-import { sendLead, SLOW_AFTER_MS } from '../services/api.js';
+import { createSubmitter, SLOW_SERVER_MESSAGE } from '../core/submit.js';
+import { sendLead } from '../services/api.js';
 
 // Назви полів у відповіді сервера → поля форми
 const SERVER_FIELDS = { name: 'username', email: 'email', phone: 'phone', message: 'message', agreement: 'agreement' };
@@ -46,7 +47,6 @@ export function initFeedbackForm() {
 
   // Поля, з якими користувач уже взаємодіяв — лише їм показуємо помилки
   const touched = new Set();
-  let isSubmitting = false;
 
   /* ---------- Стани поля ---------- */
   const errorEl = (field) => document.getElementById(field.id + 'Error');
@@ -128,13 +128,12 @@ export function initFeedbackForm() {
     status.textContent = '';
   }
 
-  function setSubmitting(busy) {
-    isSubmitting = busy;
-    submitBtn.disabled = busy;
-    if (busy) submitBtn.setAttribute('aria-busy', 'true');
-    else submitBtn.removeAttribute('aria-busy');
-    submitLabel.textContent = busy ? 'Надсилаємо…' : 'Надіслати';
-  }
+  const submitter = createSubmitter({
+    button: submitBtn,
+    label: submitLabel,
+    idleText: 'Надіслати',
+    onSlow: () => { status.textContent = SLOW_SERVER_MESSAGE; }
+  });
 
   function openThanks(name) {
     if (!modal || typeof modal.showModal !== 'function') {
@@ -148,7 +147,7 @@ export function initFeedbackForm() {
 
   form.addEventListener('submit', (event) => {
     event.preventDefault(); // без цього браузер перезавантажив би сторінку і дані зникли б
-    if (isSubmitting) return; // захист від швидкого повторного натискання
+    if (submitter.busy) return; // захист від швидкого повторного натискання
 
     tidyPhone();
     fields.username.value = normalizeSpaces(fields.username.value);
@@ -165,18 +164,12 @@ export function initFeedbackForm() {
     }
 
     // Усі поля валідні: надсилаємо на сервер; після успіху очищаємо форму й показуємо подяку
-    submit();
+    status.textContent = '';
+    submitter.run(submit);
   });
 
   async function submit() {
-    setSubmitting(true);
-    status.textContent = '';
     const name = fields.username.value.split(' ')[0];
-    // Сервер міг заснути — через кілька секунд пояснюємо, чому довго
-    const slowTimer = window.setTimeout(() => {
-      status.textContent = 'Сервер прокидається після перерви — це може зайняти до хвилини…';
-    }, SLOW_AFTER_MS);
-
     try {
       await sendLead({
         type: 'question',
@@ -195,9 +188,6 @@ export function initFeedbackForm() {
       invalid.forEach(([key, message]) => setState(fields[SERVER_FIELDS[key]], 'error', message));
       status.textContent = 'Форму не надіслано: ' + error.message;
       if (invalid.length) fields[SERVER_FIELDS[invalid[0][0]]].focus();
-    } finally {
-      window.clearTimeout(slowTimer);
-      setSubmitting(false);
     }
   }
 

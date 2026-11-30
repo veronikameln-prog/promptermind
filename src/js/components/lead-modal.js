@@ -6,10 +6,11 @@
    сервер сам перераховує ціну, тож суму з браузера не довіряємо й не надсилаємо. */
 
 import { qs, qsa, cloneTemplate } from '../core/dom.js';
-import { rules, normalizePhone } from '../domain/validation.js';
+import { createSubmitter, SLOW_SERVER_MESSAGE } from '../core/submit.js';
+import { checkShortForm } from '../domain/validation.js';
 import { courseStore, selectPlan } from '../store/course-store.js';
 import { orderSummaryRows } from '../domain/plan-summary.js';
-import { sendLead, SLOW_AFTER_MS } from '../services/api.js';
+import { sendLead } from '../services/api.js';
 
 // Порядок опцій у <select> → значення для API
 const WHO = ['student', 'parent'];
@@ -61,7 +62,6 @@ export function initLeadModal() {
 
   let opener = null;
   let withPlan = false; // заявка «Оформлення курсу» — надсилаємо план
-  let isSubmitting = false;
 
   function renderSummary(rows) {
     el.summary.replaceChildren(...rows.map(([label, value]) => {
@@ -139,45 +139,34 @@ export function initLeadModal() {
     });
   });
 
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    // Ті самі правила, що й у формі зворотного зв'язку (domain/validation.js)
-    const nameError = rules.name(el.name.value);
-    if (nameError) return fail(el.name, nameError);
-    const contactError = rules.contact(el.contact.value);
-    if (contactError) return fail(el.contact, contactError);
-    if (!el.contact.value.trim().startsWith('@')) el.contact.value = normalizePhone(el.contact.value);
-    el.name.removeAttribute('aria-invalid');
-    el.contact.removeAttribute('aria-invalid');
-    const consentError = rules.consent(el.consent.checked);
-    if (consentError) return fail(el.consent, consentError);
-    if (isSubmitting) return; // захист від повторного натискання
-
-    send();
+  const submitter = createSubmitter({
+    button: el.submit,
+    idleText: 'Надіслати заявку',
+    onSlow: () => { el.error.textContent = SLOW_SERVER_MESSAGE; }
   });
 
-  function setSubmitting(busy) {
-    isSubmitting = busy;
-    el.submit.disabled = busy;
-    el.submit.textContent = busy ? 'Надсилаємо…' : 'Надіслати заявку';
-    if (busy) el.submit.setAttribute('aria-busy', 'true');
-    else el.submit.removeAttribute('aria-busy');
-  }
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (submitter.busy) return; // захист від повторного натискання
+    // Ті самі правила, що й у формі зворотного зв'язку і реєстрації (domain/validation.js)
+    const checked = checkShortForm({ name: el.name.value, contact: el.contact.value, consent: el.consent.checked });
+    if (checked.field) return fail(el[checked.field], checked.message);
+    el.contact.value = checked.contact;
+    el.name.removeAttribute('aria-invalid');
+    el.contact.removeAttribute('aria-invalid');
+    el.error.textContent = '';
+
+    submitter.run(send);
+  });
 
   async function send() {
-    setSubmitting(true);
-    el.error.textContent = '';
-    const slowTimer = window.setTimeout(() => {
-      el.error.textContent = 'Сервер прокидається після перерви — це може зайняти до хвилини…';
-    }, SLOW_AFTER_MS);
-
     try {
       await sendLead({
         type: 'trial',
         name: el.name.value,
         who: WHO[el.who.selectedIndex] || 'student',
         age: el.age.value,
-        contact: el.contact.value.trim(),
+        contact: el.contact.value,
         module: withPlan ? 'unknown' : MODULES[el.module.selectedIndex] || 'unknown',
         consent: el.consent.checked,
         plan: withPlan ? planPayload() : undefined,
@@ -195,9 +184,6 @@ export function initLeadModal() {
       const first = Object.values(fieldErrors)[0];
       if (target) fail(target, fieldErrors.name || fieldErrors.contact);
       else el.error.textContent = first ? 'Не вдалося надіслати: ' + first : error.message;
-    } finally {
-      window.clearTimeout(slowTimer);
-      setSubmitting(false);
     }
   }
 }

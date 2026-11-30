@@ -2,18 +2,12 @@
    Секції нижче першого екрана браузер не розмічає й не малює, доки вони не наблизяться до екрана:
    перерахунок стилів під час завантаження (шрифти, анімації) охоплює менше елементів → менший TBT.
    contain-intrinsic-size auto — орієнтовна висота до першого показу, далі браузер пам'ятає реальну.
+   Перехід за якорем (index.html#faq або клік у меню) вмикає html.cv-off: секції отримують реальну висоту,
+   і прокрутка не «промахується» через орієнтовні 1000px (див. components/anchor-scroll.js).
    Футер (світлий текст на темному фоні) не включено: інакше Lighthouse не бачить його фон і хибно рахує контраст. */
 @supports (content-visibility: auto) {
-  #benefits,
-  #projects,
-  #comparison,
-  #program,
-  #planner,
-  #testimonials,
-  #faq,
-  #contact {
+  html:not(.cv-off) :is(#benefits, #projects, #comparison, #program, #planner, #testimonials, #faq, #contact) {
     content-visibility: auto;
     contain-intrinsic-size: auto 1000px;
   }
 }
-

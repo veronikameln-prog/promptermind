@@ -4,7 +4,9 @@
   "description": "Лендинг EdTech-курсу «ШІ для підлітків» PrompterMind",
   "scripts": {
     "build:css": "tailwindcss -i ./src/styles/main.css -o ./css/main.css --minify",
-    "watch:css": "tailwindcss -i ./src/styles/main.css -o ./css/main.css --watch"
+    "watch:css": "tailwindcss -i ./src/styles/main.css -o ./css/main.css --watch",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "check": "node scripts/check-imports.mjs"
   },
   "devDependencies": {
     "@fancyapps/ui": "5.0",

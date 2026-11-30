@@ -4,6 +4,7 @@ import { initBurgerMenu } from '../components/burger-menu.js';
 import { initDropdowns } from '../components/dropdown.js';
 import { initScrollHeader } from '../components/scroll-header.js';
 import { initReveal } from '../components/reveal.js';
+import { initAnchorScroll } from '../components/anchor-scroll.js';
 import { initFooterGlow } from '../components/footer-glow.js';
 
 export const layoutComponents = [
@@ -11,5 +12,6 @@ export const layoutComponents = [
   initDropdowns,
   initScrollHeader,
   initReveal,
+  initAnchorScroll,
   initFooterGlow
 ];

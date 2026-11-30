@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uk" class="scroll-smooth scroll-pt-16 md:scroll-pt-[72px]">
+<html lang="uk" class="scroll-smooth scroll-pt-[72px]">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Montserrat:wght@500;600;700;800&family=Roboto:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Montserrat:wght@500;600;700;800&family=Roboto:wght@400;500&display=swap"></noscript>
   <!-- Стилі: один зібраний файл — Tailwind + Swiper/Fancybox + власні стилі (src/styles/). Збирання: npm run build:css -->
-  <link rel="stylesheet" href="css/main.css?v=20261130d">
+  <link rel="stylesheet" href="css/main.css?v=20261130e">
   <!-- JS плагінів вантажиться з jsDelivr (кінець body, defer) — з'єднання встановлюється заздалегідь -->
 </head>
 <body class="bg-white font-body text-gray-900 antialiased">
@@ -876,7 +876,7 @@
                 Промокод
               </label>
               <div class="flex gap-2 rounded-2xl border-[1.5px] border-white/30 bg-white/[0.14] p-1.5 transition-colors duration-200 focus-within:border-white focus-within:bg-white/20 group-data-[state=success]/promo:border-green-300 group-data-[state=error]/promo:border-red-300">
-                <input class="min-w-0 flex-1 bg-transparent px-2.5 py-2 font-heading text-[15px] font-semibold uppercase tracking-wide text-white placeholder:normal-case placeholder:font-medium placeholder:tracking-normal placeholder:text-white/60 focus:outline-none" id="promo-code" name="promo" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="Введи промокод" aria-describedby="promo-message">
+                <input class="min-w-0 flex-1 bg-transparent px-2.5 py-2 font-heading text-[15px] font-semibold uppercase tracking-wide text-white placeholder:normal-case placeholder:font-medium placeholder:tracking-normal placeholder:text-white/60 focus:outline-none" id="promo-code" name="promo" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="Твій код" aria-describedby="promo-message">
                 <button class="min-h-[44px] shrink-0 rounded-xl bg-white px-4 font-heading text-sm font-bold text-brand transition-colors duration-200 hover:bg-violet-100 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white [&[hidden]]:hidden" type="submit" id="promo-apply">Застосувати</button>
                 <button class="inline-flex min-h-[44px] w-11 shrink-0 items-center justify-center rounded-xl bg-white/20 transition-colors duration-200 hover:bg-white/30 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white [&[hidden]]:hidden" type="button" id="promo-remove" hidden>
                   <svg class="h-5 w-5" aria-hidden="true"><use href="#icon-close"></use></svg>
@@ -1644,6 +1644,6 @@
 
   <!-- Скрипти плагінів через CDN — у кінці body з defer. Модуль сторінки (type="module" теж відкладений)
        виконується після них, тож Swiper / Fancybox / Typed уже доступні. Уся логіка — у src/js/ -->
-  <script type="module" src="src/js/pages/home.js?v=20261130d"></script>
+  <script type="module" src="src/js/pages/home.js?v=20261130e"></script>
 </body>
 </html>

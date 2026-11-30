@@ -2,8 +2,8 @@
 
 const money = new Intl.NumberFormat('uk-UA', { maximumFractionDigits: 0 });
 
-/** 1490 → «1 490 ₴» */
-export const formatUAH = (value) => money.format(value) + ' ₴';
+/** 1490 → «1 490 ₴» (усі пробіли нерозривні) */
+export const formatUAH = (value) => money.format(value) + ' ₴'; // нерозривний пробіл: «₴» не переноситься на новий рядок
 
 /** Відмінювання за числом: plural(5, 'урок', 'уроки', 'уроків') → 'уроків' */
 export function plural(n, one, few, many) {
