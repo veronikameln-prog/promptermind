@@ -5,10 +5,12 @@ import { layoutComponents } from './layout.js';
 import { initCountdown } from '../components/countdown.js';
 import { initWeatherWidget } from '../components/weather-widget.js';
 import { initReviewsCarousel } from '../components/reviews-carousel.js';
+import { initEventRegistration } from '../components/event-registration.js';
 
 boot([
   ...layoutComponents,
   initCountdown,
   initWeatherWidget,
-  initReviewsCarousel
+  initReviewsCarousel,
+  initEventRegistration
 ]);

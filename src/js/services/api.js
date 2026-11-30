@@ -20,17 +20,15 @@ export class ApiError extends Error {
   }
 }
 
-async function postJson(path, body) {
+/** GET, якщо body не передано; інакше POST із JSON */
+async function request(path, body) {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), TIMEOUT_MS);
   let response;
   try {
-    response = await fetch(API_BASE + path, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-      signal: controller.signal
-    });
+    response = await fetch(API_BASE + path, body === undefined
+      ? { signal: controller.signal }
+      : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: controller.signal });
   } catch (error) {
     throw controller.signal.aborted
       ? new ApiError('Сервер не відповів вчасно. Спробуй ще раз за хвилину.', { code: 'TIMEOUT' })
@@ -44,12 +42,22 @@ async function postJson(path, body) {
 
   const error = data && data.error;
   throw new ApiError(
-    (error && error.message) || 'Не вдалося надіслати заявку (помилка ' + response.status + '). Спробуй ще раз.',
+    (error && error.message) || 'Сервер відповів помилкою ' + response.status + '. Спробуй ще раз.',
     { status: response.status, code: (error && error.code) || 'HTTP_' + response.status, fields: (error && error.fields) || {} }
   );
 }
 
 /** Заявка з форми «Контакти» (type: 'question') або з вікна заявки (type: 'trial') */
 export function sendLead(lead) {
-  return postJson('/leads', lead);
+  return request('/leads', lead);
+}
+
+/** Подія з кількістю вільних місць: { title, startsAt, capacity, seatsLeft, registrationOpen, … } */
+export function getEvent(slug) {
+  return request('/events/' + encodeURIComponent(slug));
+}
+
+/** Реєстрація на подію → { status: 'registered', seatsLeft } */
+export function registerForEvent(slug, registration) {
+  return request('/events/' + encodeURIComponent(slug) + '/registrations', registration);
 }

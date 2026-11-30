@@ -28,7 +28,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Montserrat:wght@700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 
   <!-- Стилі: один зібраний файл — Tailwind + власні стилі (src/styles/). Збирання: npm run build:css -->
-  <link rel="stylesheet" href="css/main.css?v=20261129d">
+  <link rel="stylesheet" href="css/main.css?v=20261129e">
 </head>
 <body class="is-intensive bg-white font-body text-gray-900 antialiased">
   <!-- SVG-спрайт іконок (Tabler Icons, MIT) -->
@@ -55,6 +55,7 @@
     <symbol id="icon-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6l6 6"/></symbol>
     <symbol id="icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6"/></symbol>
     <symbol id="icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/> <path d="M12 7v5l3 3"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24" fill="currentColor"><path d="M17 3.34a10 10 0 1 1 -14.995 8.984l-.005 -.324l.005 -.324a10 10 0 0 1 14.995 -8.336zm-1.293 5.953a1 1 0 0 0 -1.32 -.083l-.094 .083l-3.293 3.292l-1.293 -1.292l-.094 -.083a1 1 0 0 0 -1.403 1.403l.083 .094l2 2l.094 .083a1 1 0 0 0 1.226 0l.094 -.083l4 -4l.083 -.094a1 1 0 0 0 -.083 -1.32z"/></symbol>
     <symbol id="icon-form" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"/> <path d="M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"/> <path d="M9 12h6"/> <path d="M9 16h6"/></symbol>
     <symbol id="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13 -8z"/></symbol>
   </svg>
@@ -454,11 +455,57 @@
       <span class="cta-circle--two absolute -right-[150px] top-[150px] h-[180px] w-[180px] rounded-full bg-white/5 md:top-[200px] md:h-[300px] md:w-[300px]" aria-hidden="true"></span>
 
       <div class="relative mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
-        <p class="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 font-heading text-[13px] font-bold" data-reveal><svg class="h-4 w-4" aria-hidden="true"><use href="#icon-target"></use></svg> Кількість місць обмежена</p>
+        <!-- Кількість вільних місць приходить з API (GET /api/events/intensive-2027); поки немає відповіді — загальний текст -->
+        <p class="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 font-heading text-[13px] font-bold" aria-live="polite" data-reveal><svg class="h-4 w-4" aria-hidden="true"><use href="#icon-target"></use></svg> <span data-reg-seats>Кількість місць обмежена</span></p>
         <h2 class="font-heading text-[30px] font-extrabold leading-tight md:text-5xl lg:text-[56px] lg:leading-[1.1]" id="register-title" data-reveal>Зареєструйся на інтенсив</h2>
         <p class="-mt-2 text-[15px] leading-[1.65] text-brand-200 md:text-lg" data-reveal>Участь безкоштовна. Заповни коротку форму — ми підтвердимо місце і надішлемо деталі.</p>
-        <!-- Google Форма реєстрації: розгалуження «учень / батьки», обов'язкові контакти батьків або дитини, мета участі -->
-        <a class="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-white px-8 py-4 font-heading font-bold text-brand shadow-[0_8px_12px_rgba(0,0,0,0.15)] transition duration-200 hover:-translate-y-0.5 hover:bg-violet-100 active:translate-y-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-white" href="https://forms.gle/LS7bBtiicWWMr3mC7" target="_blank" rel="noopener" data-reveal><svg class="h-5 w-5" aria-hidden="true"><use href="#icon-form"></use></svg> Заповнити форму реєстрації<span class="sr-only"> (відкриється в новій вкладці)</span></a>
+
+        <!-- Форма реєстрації → POST /api/events/intensive-2027/registrations (src/js/components/event-registration.js).
+             Сервер ще раз перевіряє дані, рахує вільні місця й не пускає двічі той самий контакт. -->
+        <div class="w-full max-w-lg rounded-3xl bg-white p-6 text-left text-gray-900 shadow-[0_8px_12px_rgba(0,0,0,0.15)] md:p-8" data-reveal>
+          <form class="flex flex-col gap-4 [&[hidden]]:hidden" novalidate aria-labelledby="register-title" data-reg-form data-event="intensive-2027">
+            <div class="flex flex-col gap-1.5">
+              <label class="font-heading text-sm font-semibold" for="reg-name">Ім'я учасника</label>
+              <input class="min-h-12 rounded-xl border-2 border-brand-200 px-4 text-[15px] transition-colors focus:border-brand focus:outline-none aria-[invalid=true]:border-red-500" id="reg-name" name="name" type="text" autocomplete="name" required maxlength="50" placeholder="Як звати учасника?" aria-describedby="reg-error">
+            </div>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div class="flex flex-col gap-1.5">
+                <label class="font-heading text-sm font-semibold" for="reg-who">Хто заповнює</label>
+                <select class="min-h-12 rounded-xl border-2 border-brand-200 bg-white px-3 text-[15px] focus:border-brand focus:outline-none" id="reg-who" name="who">
+                  <option value="student">Учень / учениця</option>
+                  <option value="parent">Батьки</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label class="font-heading text-sm font-semibold" for="reg-age">Вік учасника</label>
+                <select class="min-h-12 rounded-xl border-2 border-brand-200 bg-white px-3 text-[15px] focus:border-brand focus:outline-none" id="reg-age" name="age">
+                  <option>13</option><option>14</option><option selected>15</option><option>16</option><option>17</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label class="font-heading text-sm font-semibold" for="reg-contact">Telegram або телефон</label>
+              <input class="min-h-12 rounded-xl border-2 border-brand-200 px-4 text-[15px] transition-colors focus:border-brand focus:outline-none aria-[invalid=true]:border-red-500" id="reg-contact" name="contact" type="text" autocomplete="tel" required placeholder="@nickname або +380…" aria-describedby="reg-error">
+            </div>
+            <label class="flex items-start gap-3 text-sm leading-snug text-gray-600">
+              <input class="mt-0.5 h-5 w-5 shrink-0 accent-[#5a1fe6]" name="consent" type="checkbox" required>
+              Погоджуюсь на обробку контактних даних для зв'язку щодо інтенсиву
+            </label>
+            <!-- Пастка для ботів: людина цього поля не бачить -->
+            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+            <p class="min-h-[1.25em] text-sm font-medium text-red-600" id="reg-error" role="alert" data-reg-error></p>
+            <button class="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-gradient-to-br from-brand from-25% to-brand-light to-75% px-6 font-heading text-base font-bold text-white shadow-btn transition duration-200 hover:-translate-y-0.5 hover:brightness-110 disabled:cursor-wait disabled:opacity-80 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent" type="submit" data-reg-submit><svg class="h-5 w-5" aria-hidden="true"><use href="#icon-form"></use></svg> <span data-reg-submit-label>Зареєструватися</span></button>
+          </form>
+
+          <div class="flex flex-col items-center gap-3 py-2 text-center [&[hidden]]:hidden" tabindex="-1" data-reg-success hidden>
+            <span class="flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-green-600" aria-hidden="true"><svg class="h-9 w-9"><use href="#icon-check"></use></svg></span>
+            <p class="font-heading text-xl font-extrabold">Місце заброньовано!</p>
+            <p class="text-[15px] leading-relaxed text-gray-600">Ми напишемо за вказаним контактом, щоб підтвердити участь і надіслати деталі.</p>
+          </div>
+
+          <!-- Показуємо, коли місць немає або подія вже минула -->
+          <p class="py-2 text-center font-heading font-semibold text-gray-700 [&[hidden]]:hidden" data-reg-closed hidden></p>
+        </div>
       </div>
     </section>
   </main>
@@ -528,6 +575,6 @@
   </footer>
 
   <!-- Уся логіка — у src/js/ (ES-модулі); точка входу сторінки: -->
-  <script type="module" src="src/js/pages/intensive.js?v=20261129d"></script>
+  <script type="module" src="src/js/pages/intensive.js?v=20261129e"></script>
 </body>
 </html>

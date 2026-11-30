@@ -2,14 +2,14 @@
    Кнопки з data-lead="trial|consult|project|order" відкривають його замість переходу до #contact.
    data-lead-module / data-lead-project підставляють вибір у форму; data-lead="order" показує
    весь план навчання — його беремо прямо зі стору курсу.
-   Заявка йде на API (services/leads-api.js) як type: 'trial'; для «Оформлення курсу» додаємо план —
+   Заявка йде на API (services/api.js) як type: 'trial'; для «Оформлення курсу» додаємо план —
    сервер сам перераховує ціну, тож суму з браузера не довіряємо й не надсилаємо. */
 
 import { qs, qsa, cloneTemplate } from '../core/dom.js';
 import { rules, normalizePhone } from '../domain/validation.js';
 import { courseStore, selectPlan } from '../store/course-store.js';
 import { orderSummaryRows } from '../domain/plan-summary.js';
-import { sendLead, SLOW_AFTER_MS } from '../services/leads-api.js';
+import { sendLead, SLOW_AFTER_MS } from '../services/api.js';
 
 // Порядок опцій у <select> → значення для API
 const WHO = ['student', 'parent'];

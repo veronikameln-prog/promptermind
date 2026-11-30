@@ -3,13 +3,13 @@
    - відкрили форму — помилок немає;
    - вводимо — поле стає «успішним», щойно значення правильне; показану помилку оновлюємо;
    - залишили поле (blur) — фінальна перевірка цього поля;
-   - submit — перевірка всіх полів, надсилання на API (services/leads-api.js), модальне вікно, очищення.
+   - submit — перевірка всіх полів, надсилання на API (services/api.js), модальне вікно, очищення.
    Сервер перевіряє ті самі правила ще раз; його помилки полів показуємо біля відповідних полів.
    Вигляд станів поля (рамка, іконка) — у CSS за атрибутом data-state="normal|error|success". */
 
 import { qs } from '../core/dom.js';
 import { rules, normalizeSpaces, autoFixPhone, LIMITS } from '../domain/validation.js';
-import { sendLead, SLOW_AFTER_MS } from '../services/leads-api.js';
+import { sendLead, SLOW_AFTER_MS } from '../services/api.js';
 
 // Назви полів у відповіді сервера → поля форми
 const SERVER_FIELDS = { name: 'username', email: 'email', phone: 'phone', message: 'message', agreement: 'agreement' };
