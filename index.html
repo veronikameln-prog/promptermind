@@ -23,7 +23,7 @@
 
   <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
-  <!-- ЛР №12: шари hero-сцени першого екрана завантажуються першочергово -->
+  <!-- Швидкодія: шари hero-сцени першого екрана завантажуються першочергово -->
   <link rel="preload" as="image" href="assets/images/hero/layers/bg.webp" type="image/webp" fetchpriority="high">
   <link rel="preload" as="image" href="assets/images/hero/layers/robot-body.webp" imagesrcset="assets/images/hero/layers/robot-body-m.webp 427w, assets/images/hero/layers/robot-body.webp 711w" imagesizes="(max-width: 639px) 212px, 711px" type="image/webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Montserrat:wght@500;600;700;800&family=Roboto:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Montserrat:wght@500;600;700;800&family=Roboto:wght@400;500&display=swap"></noscript>
   <!-- Стилі: один зібраний файл — Tailwind + Swiper/Fancybox + власні стилі (src/styles/). Збирання: npm run build:css -->
-  <link rel="stylesheet" href="css/main.css?v=20261130a">
+  <link rel="stylesheet" href="css/main.css?v=20261130b">
   <!-- JS плагінів вантажиться з jsDelivr (кінець body, defer) — з'єднання встановлюється заздалегідь -->
 </head>
 <body class="bg-white font-body text-gray-900 antialiased">
@@ -757,7 +757,7 @@
       </div>
     </section>
 
-    <!-- ========== ЛР №11. Інтерактивний віджет «Планувальник навчання» ==========
+    <!-- ========== Інтерактивний віджет «Планувальник навчання» ==========
          Параметри: модуль (select), уроків на тиждень і кількість учнів (number + кнопки −/+), наставник і сертифікат (checkbox).
          Результат: тривалість у тижнях і вартість. Логіка — src/js/components/planner.js + стан у src/js/store/course-store.js; без JS видно лише форму. -->
     <section class="bg-gray-50 px-5 py-14 md:px-8 md:py-20 lg:px-16 lg:py-28" id="planner" aria-labelledby="planner-title">
@@ -1258,7 +1258,7 @@
     <!-- ========== Контакти: заявка в 3 кроки + способи зв'язку ========== -->
     <section class="bg-white px-5 py-14 md:px-8 md:py-20 lg:px-16 lg:py-28" id="contact" aria-labelledby="contact-title">
       <div class="mx-auto grid max-w-container grid-cols-1 gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-8">
-        <!-- ========== ЛР №9. Форма зворотного зв'язку ==========
+        <!-- ========== Форма зворотного зв'язку ==========
              Семантика: <form> + <label for> для кожного поля, підказки й помилки підключені через aria-describedby.
              novalidate вимикає стандартні спливаючі підказки браузера — перевірку робить src/js/components/feedback-form.js,
              а атрибути required / minlength / maxlength лишаються як опис правил і запасний варіант.
@@ -1347,7 +1347,7 @@
             <div class="flex flex-col gap-1.5 md:col-span-2">
               <div class="flex items-start gap-3">
                 <input class="mt-0.5 h-6 w-6 shrink-0 cursor-pointer rounded-md accent-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent" id="agreement" name="agreement" type="checkbox" required aria-describedby="agreementError" aria-invalid="false">
-                <label class="cursor-pointer text-[15px] leading-snug text-gray-700" for="agreement">Погоджуюсь з <a class="font-semibold text-brand underline underline-offset-2 hover:text-brand-light focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent" href="#top">політикою конфіденційності</a> та обробкою моїх даних для зв'язку <span class="text-red-600" aria-hidden="true">*</span></label>
+                <label class="cursor-pointer text-[15px] leading-snug text-gray-700" for="agreement">Погоджуюсь з <a class="font-semibold text-brand underline underline-offset-2 hover:text-brand-light focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent" href="legal.html#privacy" target="_blank" rel="noopener">політикою конфіденційності<span class="sr-only"> (відкриється в новій вкладці)</span></a> та обробкою моїх даних для зв'язку <span class="text-red-600" aria-hidden="true">*</span></label>
               </div>
               <p class="pl-9 text-sm font-medium text-red-600" id="agreementError" aria-live="polite" hidden></p>
             </div>
@@ -1535,9 +1535,9 @@
       <div class="mt-10 flex flex-col-reverse items-center gap-3 border-t border-white/10 py-5 text-center text-xs md:flex-row md:justify-between md:text-left lg:mt-12">
         <p>© 2026 PrompterMind — демо-проєкт для портфоліо. Дизайн і код: <a class="font-semibold text-gray-200 underline underline-offset-4 transition-colors duration-200 hover:text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent" href="https://github.com/veronikameln-prog/promptermind-new" target="_blank" rel="noopener">Вероніка Мельничук<span class="sr-only"> (GitHub, відкриється в новій вкладці)</span></a></p>
         <ul class="flex flex-wrap items-center justify-center gap-x-5">
-          <li><a class="inline-flex min-h-10 items-center transition-colors duration-200 hover:text-white hover:underline hover:underline-offset-4 focus-visible:text-white focus-visible:underline" href="#top">Політика конфіденційності</a></li>
-          <li><a class="inline-flex min-h-10 items-center transition-colors duration-200 hover:text-white hover:underline hover:underline-offset-4 focus-visible:text-white focus-visible:underline" href="#top">Умови надання послуг</a></li>
-          <li><a class="inline-flex min-h-10 items-center transition-colors duration-200 hover:text-white hover:underline hover:underline-offset-4 focus-visible:text-white focus-visible:underline" href="#top">Налаштування cookies</a></li>
+          <li><a class="inline-flex min-h-10 items-center transition-colors duration-200 hover:text-white hover:underline hover:underline-offset-4 focus-visible:text-white focus-visible:underline" href="legal.html#privacy">Політика конфіденційності</a></li>
+          <li><a class="inline-flex min-h-10 items-center transition-colors duration-200 hover:text-white hover:underline hover:underline-offset-4 focus-visible:text-white focus-visible:underline" href="legal.html#terms">Умови надання послуг</a></li>
+          <li><a class="inline-flex min-h-10 items-center transition-colors duration-200 hover:text-white hover:underline hover:underline-offset-4 focus-visible:text-white focus-visible:underline" href="legal.html#cookies">Cookies</a></li>
         </ul>
       </div>
     </div>
@@ -1635,6 +1635,6 @@
 
   <!-- Скрипти плагінів через CDN — у кінці body з defer. Модуль сторінки (type="module" теж відкладений)
        виконується після них, тож Swiper / Fancybox / Typed уже доступні. Уся логіка — у src/js/ -->
-  <script type="module" src="src/js/pages/home.js?v=20261130a"></script>
+  <script type="module" src="src/js/pages/home.js?v=20261130b"></script>
 </body>
 </html>

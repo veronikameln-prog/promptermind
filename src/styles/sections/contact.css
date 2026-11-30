@@ -1,6 +1,6 @@
 /* 1h. «Залиш заявку»: біла картка, поля з іконками й м'якою заливкою ---------------------
    Стани полів беруться з data-state, який ставить src/js/components/feedback-form.js (normal / error / success),
-   тож логіка ЛР №9 не змінюється — лише вигляд. */
+   тож логіка валідації не змінюється — лише вигляд. */
 #contact .cf-card {
   border: 1px solid #ebe5ff;
   background:

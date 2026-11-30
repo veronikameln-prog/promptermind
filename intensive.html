@@ -28,7 +28,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Montserrat:wght@700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 
   <!-- Стилі: один зібраний файл — Tailwind + власні стилі (src/styles/). Збирання: npm run build:css -->
-  <link rel="stylesheet" href="css/main.css?v=20261130a">
+  <link rel="stylesheet" href="css/main.css?v=20261130b">
 </head>
 <body class="is-intensive bg-white font-body text-gray-900 antialiased">
   <!-- SVG-спрайт іконок (Tabler Icons, MIT) -->
@@ -62,7 +62,7 @@
 
   <a class="absolute -top-24 left-4 z-50 inline-flex min-h-11 items-center rounded-lg bg-brand px-4 text-white focus:top-4" href="#main">Перейти до основного змісту</a>
 
-  <!-- ========== Header (компонент ЛР №6) ========== -->
+  <!-- ========== Header ========== -->
   <header class="sticky top-0 z-40 border-b border-brand-200 bg-white transition-shadow duration-200 data-[scrolled=true]:bg-white/90 data-[scrolled=true]:shadow-[0_6px_24px_rgba(17,24,39,0.06)] data-[scrolled=true]:backdrop-blur-md" data-header>
     <div class="flex h-16 items-center justify-between gap-3 px-5 md:h-[72px] md:px-8 lg:px-16">
       <a class="flex h-11 shrink-0 items-center rounded-lg focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-accent" href="index.html" aria-label="PrompterMind — головна сторінка курсу">
@@ -81,7 +81,7 @@
 
       <div class="ml-auto flex items-center gap-2 md:ml-0 md:gap-3">
         <a class="hidden min-h-11 items-center justify-center gap-1.5 rounded-xl border-[1.5px] border-brand px-4 font-heading text-[13px] font-semibold text-brand transition duration-200 hover:bg-brand-100 active:scale-95 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent lg:inline-flex lg:min-h-10 lg:px-5 lg:text-sm" href="index.html"><svg class="h-4 w-4" aria-hidden="true"><use href="#icon-arrow-left"></use></svg>Про курс</a>
-        <a class="int-cta inline-flex min-h-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand from-25% to-accent to-75% px-4 font-heading text-[13px] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:shadow-btn hover:brightness-110 active:translate-y-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent md:min-h-10 md:px-5 md:text-sm" href="#register">Зареєструватися</a>
+        <a class="int-cta inline-flex min-h-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand from-25% to-accent to-75% px-4 font-heading text-[13px] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:shadow-btn hover:brightness-110 active:translate-y-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent md:min-h-10 md:px-5 md:text-sm" href="#register" data-reg-cta>Зареєструватися</a>
         <button class="group inline-flex h-11 w-11 items-center justify-center rounded-xl text-gray-900 transition-colors duration-200 hover:bg-brand-100 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-accent md:hidden" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Відкрити меню" data-burger>
           <svg class="h-6 w-6 group-aria-expanded:hidden" aria-hidden="true"><use href="#icon-menu"></use></svg>
           <svg class="hidden h-6 w-6 group-aria-expanded:block" aria-hidden="true"><use href="#icon-close"></use></svg>
@@ -127,9 +127,9 @@
           </div>
 
           <div class="flex w-full flex-col gap-3 md:w-auto md:flex-row md:gap-4">
-            <a class="int-cta group inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-br from-brand from-25% to-brand-light to-75% px-8 py-3.5 font-heading text-base font-bold text-white shadow-btn transition duration-200 hover:-translate-y-0.5 hover:shadow-lift hover:brightness-110 active:translate-y-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-accent md:w-auto" href="#register">
+            <a class="int-cta group inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-br from-brand from-25% to-brand-light to-75% px-8 py-3.5 font-heading text-base font-bold text-white shadow-btn transition duration-200 hover:-translate-y-0.5 hover:shadow-lift hover:brightness-110 active:translate-y-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-accent md:w-auto" href="#register" data-reg-cta>
               <svg class="h-5 w-5" aria-hidden="true"><use href="#icon-rocket"></use></svg>
-              Зайняти місце
+              <span data-reg-cta-label>Зайняти місце</span>
             </a>
             <a class="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border-2 border-brand bg-white px-8 py-3.5 font-heading text-base font-semibold text-brand transition duration-200 hover:-translate-y-0.5 hover:bg-brand-100 active:translate-y-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-accent md:w-auto" href="#schedule">Програма дня</a>
           </div>
@@ -265,7 +265,7 @@
         </div>
 
         <div class="flex justify-center" data-reveal>
-          <a class="int-cta inline-flex min-h-12 w-full items-center justify-center rounded-2xl bg-gradient-to-br from-brand from-25% to-brand-light to-75% px-8 font-heading font-bold text-white shadow-btn transition duration-200 hover:-translate-y-0.5 hover:shadow-lift hover:brightness-110 active:translate-y-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-accent sm:w-auto" href="#register">Зареєструватися</a>
+          <a class="int-cta inline-flex min-h-12 w-full items-center justify-center rounded-2xl bg-gradient-to-br from-brand from-25% to-brand-light to-75% px-8 font-heading font-bold text-white shadow-btn transition duration-200 hover:-translate-y-0.5 hover:shadow-lift hover:brightness-110 active:translate-y-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-accent sm:w-auto" href="#register" data-reg-cta>Зареєструватися</a>
         </div>
       </div>
     </section>
@@ -511,7 +511,7 @@
   </main>
 
   <!-- ========== Footer ==========
-       Компонент ЛР №6, оновлений: блок «Залишились питання?» з контактами, колонки навігації,
+       Блок «Залишились питання?» з контактами, колонки навігації,
        кнопка «Нагору» та декоративний великий напис бренду внизу. -->
   <footer class="ft-compact relative overflow-hidden bg-gray-950 px-5 pt-8 text-gray-400 md:px-8 lg:px-16 lg:pt-16">
     <span class="ft-glow" aria-hidden="true" data-ft-glow></span>
@@ -563,8 +563,8 @@
       <div class="flex flex-col-reverse items-center gap-3 border-t border-gray-800 pt-6 text-center text-[13px] md:flex-row md:justify-between md:text-left">
         <p>© 2026 PrompterMind — демо-проєкт для портфоліо. Дизайн і код: <a class="font-semibold text-gray-200 underline underline-offset-4 transition-colors duration-200 hover:text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent" href="https://github.com/veronikameln-prog/promptermind-new" target="_blank" rel="noopener">Вероніка Мельничук<span class="sr-only"> (GitHub, відкриється в новій вкладці)</span></a></p>
         <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 md:gap-6">
-          <a class="inline-flex min-h-11 items-center underline underline-offset-2 transition-colors duration-200 hover:text-white focus-visible:text-white" href="#top">Політика конфіденційності</a>
-          <a class="inline-flex min-h-11 items-center underline underline-offset-2 transition-colors duration-200 hover:text-white focus-visible:text-white" href="#top">Умови надання послуг</a>
+          <a class="inline-flex min-h-11 items-center underline underline-offset-2 transition-colors duration-200 hover:text-white focus-visible:text-white" href="legal.html#privacy">Політика конфіденційності</a>
+          <a class="inline-flex min-h-11 items-center underline underline-offset-2 transition-colors duration-200 hover:text-white focus-visible:text-white" href="legal.html#terms">Умови надання послуг</a>
           <a class="group inline-flex min-h-11 items-center gap-2 rounded-xl border border-gray-700 px-4 font-heading font-semibold text-white transition duration-200 hover:border-brand hover:bg-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent" href="#top">Нагору<svg class="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5" aria-hidden="true"><use href="#icon-arrow-up"></use></svg></a>
         </div>
       </div>
@@ -575,6 +575,6 @@
   </footer>
 
   <!-- Уся логіка — у src/js/ (ES-модулі); точка входу сторінки: -->
-  <script type="module" src="src/js/pages/intensive.js?v=20261130a"></script>
+  <script type="module" src="src/js/pages/intensive.js?v=20261130b"></script>
 </body>
 </html>
