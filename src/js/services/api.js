@@ -3,9 +3,13 @@
    Що показати користувачу — вирішує компонент.
 
    Безкоштовний сервер на Render засинає без запитів і прокидається до ~50 с,
-   тому таймаут великий, а компонент може показати підказку «сервер прокидається». */
+   тому таймаут великий, а компонент може показати підказку «сервер прокидається».
 
-const API_BASE = 'https://promptermind-api.onrender.com/api';
+   Локально (localhost) сайт ходить у локальний сервер (npm run dev у promptermind-api),
+   щоб тестові заявки не потрапляли в справжню базу й у Telegram. */
+
+const IS_LOCAL = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+const API_BASE = IS_LOCAL ? 'http://localhost:3000/api' : 'https://promptermind-api.onrender.com/api';
 const TIMEOUT_MS = 70000;
 export const SLOW_AFTER_MS = 6000; // після цього варто пояснити, чому довго
 
@@ -20,15 +24,21 @@ export class ApiError extends Error {
   }
 }
 
-/** GET, якщо body не передано; інакше POST із JSON */
-async function request(path, body) {
+/** Запит до API. method за замовчуванням — POST, якщо є body, інакше GET; token — для адмінки */
+async function request(path, { method, body, token } = {}) {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), TIMEOUT_MS);
+  const headers = {};
+  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  if (token) headers.Authorization = 'Bearer ' + token;
   let response;
   try {
-    response = await fetch(API_BASE + path, body === undefined
-      ? { signal: controller.signal }
-      : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: controller.signal });
+    response = await fetch(API_BASE + path, {
+      method: method || (body === undefined ? 'GET' : 'POST'),
+      headers,
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: controller.signal
+    });
   } catch (error) {
     throw controller.signal.aborted
       ? new ApiError('Сервер не відповів вчасно. Спробуй ще раз за хвилину.', { code: 'TIMEOUT' })
@@ -37,6 +47,7 @@ async function request(path, body) {
     window.clearTimeout(timer);
   }
 
+  if (response.status === 204) return null;
   const data = await response.json().catch(() => null);
   if (response.ok) return data;
 
@@ -49,7 +60,7 @@ async function request(path, body) {
 
 /** Заявка з форми «Контакти» (type: 'question') або з вікна заявки (type: 'trial') */
 export function sendLead(lead) {
-  return request('/leads', lead);
+  return request('/leads', { body: lead });
 }
 
 /** Подія з кількістю вільних місць: { title, startsAt, capacity, seatsLeft, registrationOpen, … } */
@@ -59,5 +70,32 @@ export function getEvent(slug) {
 
 /** Реєстрація на подію → { status: 'registered', seatsLeft } */
 export function registerForEvent(slug, registration) {
-  return request('/events/' + encodeURIComponent(slug) + '/registrations', registration);
+  return request('/events/' + encodeURIComponent(slug) + '/registrations', { body: registration });
+}
+
+/* ---------- Адмінка (потрібен токен з adminLogin) ---------- */
+
+/** → { token, expiresAt } */
+export function adminLogin(password) {
+  return request('/admin/login', { body: { password } });
+}
+
+/** filters: { status?, type?, page? } → { items, total, page, pageSize, counts } */
+export function adminListLeads(token, filters = {}) {
+  const query = new URLSearchParams(Object.entries(filters).filter(([, value]) => value !== undefined && value !== ''));
+  const search = query.toString();
+  return request('/admin/leads' + (search ? '?' + search : ''), { token });
+}
+
+export function adminSetLeadStatus(token, id, status) {
+  return request('/admin/leads/' + id, { method: 'PATCH', body: { status }, token });
+}
+
+/** → { event: { title, capacity, seatsLeft, … }, items } */
+export function adminListRegistrations(token, slug) {
+  return request('/admin/events/' + encodeURIComponent(slug) + '/registrations', { token });
+}
+
+export function adminDeleteRegistration(token, id) {
+  return request('/admin/registrations/' + id, { method: 'DELETE', token });
 }

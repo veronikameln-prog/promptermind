@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Службова сторінка: не індексується й не має посилань із сайту -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Адмінка — PrompterMind</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Montserrat:wght@700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css?v=20261130a">
+</head>
+<body class="min-h-screen bg-brand-100 font-body text-gray-900 antialiased">
+
+  <!-- ========== Адмінка ==========
+       Дані приходять з promptermind-api (/api/admin/…), доступ — лише з токеном після входу.
+       Логіка — src/js/pages/admin.js. Уся розмітка карток — у <template>, JS лише підставляє текст (textContent). -->
+
+  <header class="sticky top-0 z-10 border-b border-brand-200 bg-white/90 backdrop-blur">
+    <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 md:px-6">
+      <p class="font-heading text-lg font-extrabold">PrompterMind <span class="font-semibold text-gray-500">· адмінка</span></p>
+      <button class="inline-flex min-h-10 items-center rounded-xl border-2 border-brand-200 px-4 font-heading text-sm font-semibold text-brand transition hover:bg-brand-100 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent [&[hidden]]:hidden" type="button" data-logout hidden>Вийти</button>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-4 py-6 md:px-6 md:py-10">
+
+    <!-- ===== Вхід ===== -->
+    <section class="mx-auto mt-6 max-w-sm rounded-3xl bg-white p-6 shadow-soft md:mt-16 md:p-8 [&[hidden]]:hidden" aria-labelledby="login-title" data-login>
+      <h1 class="font-heading text-2xl font-extrabold" id="login-title">Вхід в адмінку</h1>
+      <p class="mt-1 text-sm text-gray-600">Заявки й реєстрації з сайту.</p>
+      <form class="mt-6 flex flex-col gap-4" novalidate data-login-form>
+        <div class="flex flex-col gap-1.5">
+          <label class="font-heading text-sm font-semibold" for="admin-password">Пароль</label>
+          <input class="min-h-12 rounded-xl border-2 border-brand-200 px-4 text-[15px] transition-colors focus:border-brand focus:outline-none aria-[invalid=true]:border-red-500" id="admin-password" name="password" type="password" autocomplete="current-password" required aria-describedby="login-error">
+        </div>
+        <p class="min-h-[1.25em] text-sm font-medium text-red-600" id="login-error" role="alert" data-login-error></p>
+        <button class="inline-flex min-h-12 items-center justify-center rounded-2xl bg-brand px-6 font-heading font-bold text-white transition hover:bg-brand-light disabled:cursor-wait disabled:opacity-80 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent" type="submit" data-login-submit>Увійти</button>
+      </form>
+    </section>
+
+    <!-- ===== Панель ===== -->
+    <div class="flex flex-col gap-6 [&[hidden]]:hidden" data-dashboard hidden>
+      <h1 class="sr-only">Адмінка PrompterMind</h1>
+
+      <!-- Розділи: заявки / реєстрації -->
+      <nav class="flex gap-2 rounded-2xl bg-white p-1.5 shadow-soft" aria-label="Розділи адмінки">
+        <button class="flex-1 rounded-xl px-4 py-2.5 font-heading text-sm font-bold text-gray-600 transition aria-[current=page]:bg-brand aria-[current=page]:text-white" type="button" aria-current="page" data-view-tab="leads">Заявки</button>
+        <button class="flex-1 rounded-xl px-4 py-2.5 font-heading text-sm font-bold text-gray-600 transition aria-[current=page]:bg-brand aria-[current=page]:text-white" type="button" data-view-tab="registrations">Реєстрації на інтенсив</button>
+      </nav>
+
+      <p class="rounded-2xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700 [&[hidden]]:hidden" role="alert" data-error hidden></p>
+
+      <!-- Заявки -->
+      <section class="flex flex-col gap-4 [&[hidden]]:hidden" aria-label="Заявки" data-view="leads">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Статус заявок">
+            <button class="inline-flex min-h-10 items-center gap-2 rounded-full border-2 border-brand-200 bg-white px-4 font-heading text-sm font-semibold transition aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white" type="button" aria-pressed="true" data-status-filter="new">Нові <span class="rounded-full bg-black/10 px-2 text-xs" data-count="new">0</span></button>
+            <button class="inline-flex min-h-10 items-center gap-2 rounded-full border-2 border-brand-200 bg-white px-4 font-heading text-sm font-semibold transition aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white" type="button" aria-pressed="false" data-status-filter="in_progress">В роботі <span class="rounded-full bg-black/10 px-2 text-xs" data-count="in_progress">0</span></button>
+            <button class="inline-flex min-h-10 items-center gap-2 rounded-full border-2 border-brand-200 bg-white px-4 font-heading text-sm font-semibold transition aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white" type="button" aria-pressed="false" data-status-filter="done">Готові <span class="rounded-full bg-black/10 px-2 text-xs" data-count="done">0</span></button>
+            <button class="inline-flex min-h-10 items-center gap-2 rounded-full border-2 border-brand-200 bg-white px-4 font-heading text-sm font-semibold transition aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white" type="button" aria-pressed="false" data-status-filter="">Усі</button>
+          </div>
+          <label class="flex items-center gap-2 text-sm font-semibold">
+            <span class="text-gray-600">Тип</span>
+            <select class="min-h-10 rounded-xl border-2 border-brand-200 bg-white px-3 text-sm focus:border-brand focus:outline-none" data-type-filter>
+              <option value="">Усі заявки</option>
+              <option value="trial">Пробний урок / курс</option>
+              <option value="question">Питання з «Контактів»</option>
+            </select>
+          </label>
+        </div>
+
+        <p class="text-sm text-gray-600" aria-live="polite" data-leads-summary></p>
+        <ul class="flex flex-col gap-3" data-leads-list></ul>
+        <button class="self-center rounded-2xl border-2 border-brand bg-white px-6 py-2.5 font-heading font-semibold text-brand transition hover:bg-brand-100 [&[hidden]]:hidden" type="button" data-leads-more hidden>Показати ще</button>
+      </section>
+
+      <!-- Реєстрації -->
+      <section class="flex flex-col gap-4 [&[hidden]]:hidden" aria-label="Реєстрації на інтенсив" data-view="registrations" data-event="intensive-2027" hidden>
+        <div class="rounded-2xl bg-white p-4 shadow-soft md:p-5">
+          <p class="font-heading text-lg font-extrabold" data-reg-title>Інтенсив</p>
+          <p class="text-sm text-gray-600" data-reg-seats></p>
+        </div>
+        <ul class="flex flex-col gap-3" data-reg-list></ul>
+      </section>
+    </div>
+  </main>
+
+  <!-- Картка заявки -->
+  <template data-lead-template>
+    <li class="flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-soft md:p-5">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="flex flex-col gap-1">
+          <p class="flex flex-wrap items-center gap-2">
+            <span class="font-heading text-lg font-extrabold" data-lead-name></span>
+            <span class="rounded-full bg-brand-100 px-2.5 py-0.5 font-heading text-xs font-bold text-brand" data-lead-type></span>
+          </p>
+          <p class="text-sm text-gray-600"><time data-lead-date></time> · №<span data-lead-id></span></p>
+        </div>
+        <label class="flex items-center gap-2 text-sm font-semibold">
+          <span class="sr-only">Статус заявки</span>
+          <select class="min-h-10 rounded-xl border-2 border-brand-200 bg-white px-3 text-sm focus:border-brand focus:outline-none disabled:opacity-60" data-lead-status>
+            <option value="new">Нова</option>
+            <option value="in_progress">В роботі</option>
+            <option value="done">Готово</option>
+          </select>
+        </label>
+      </div>
+      <dl class="grid grid-cols-1 gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2" data-lead-details></dl>
+      <p class="whitespace-pre-line rounded-xl bg-gray-50 px-3 py-2.5 text-sm leading-relaxed [&[hidden]]:hidden" data-lead-message hidden></p>
+    </li>
+  </template>
+
+  <!-- Рядок «назва: значення» у картці -->
+  <template data-detail-template>
+    <div class="flex gap-2"><dt class="shrink-0 text-gray-600" data-detail-label></dt><dd class="min-w-0 break-words font-semibold" data-detail-value></dd></div>
+  </template>
+
+  <!-- Реєстрація -->
+  <template data-reg-template>
+    <li class="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-4 shadow-soft">
+      <div class="flex min-w-0 flex-col gap-0.5">
+        <p class="font-heading font-extrabold" data-reg-name></p>
+        <p class="break-words text-sm text-gray-600" data-reg-meta></p>
+      </div>
+      <button class="inline-flex min-h-10 items-center rounded-xl border-2 border-red-200 px-4 font-heading text-sm font-semibold text-red-700 transition hover:bg-red-50 disabled:opacity-60" type="button" data-reg-delete>Видалити</button>
+    </li>
+  </template>
+
+  <script type="module" src="src/js/pages/admin.js?v=20261130a"></script>
+</body>
+</html>
