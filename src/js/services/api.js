@@ -58,6 +58,11 @@ async function request(path, { method, body, token } = {}) {
   );
 }
 
+/** Легкий запит, щоб розбудити сплячий сервер (див. components/server-warmup.js) */
+export function wakeServer() {
+  return request('/health');
+}
+
 /** Заявка з форми «Контакти» (type: 'question') або з вікна заявки (type: 'trial') */
 export function sendLead(lead) {
   return request('/leads', { body: lead });
@@ -78,6 +83,11 @@ export function registerForEvent(slug, registration) {
 /** → { token, expiresAt } */
 export function adminLogin(password) {
   return request('/admin/login', { body: { password } });
+}
+
+/** Демо-вхід без пароля: лише перегляд, персональні дані знеособлює сервер → { token, expiresAt, role: 'demo' } */
+export function adminDemoLogin() {
+  return request('/admin/demo-login', { body: {} });
 }
 
 /** filters: { status?, type?, page? } → { items, total, page, pageSize, counts } */

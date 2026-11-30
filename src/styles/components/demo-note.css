@@ -1,0 +1,97 @@
+/* Попередження «Це демо-проєкт».
+   PrompterMind — вигаданий бренд, але форми працюють по-справжньому (дані йдуть у базу).
+   Тому відвідувач має бачити це одразу, а не лише у футері:
+   - .demo-strip — смужка над шапкою на кожній сторінці (прокручується разом зі сторінкою, шапка лишається sticky);
+   - .demo-note  — коротке попередження всередині кожної форми. */
+
+.demo-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 10px;
+  padding: 8px 20px;
+  background: #111827;
+  color: #f3f4f6;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.demo-strip__tag {
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: #a3e635;
+  padding: 2px 8px;
+  color: #1a2e05;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.demo-strip a,
+.demo-note a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.demo-strip a { color: #fff; }
+.demo-strip a:hover { color: #a3e635; }
+
+.demo-strip a:focus-visible,
+.demo-note a:focus-visible {
+  outline: 3px solid #3b82f6;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.demo-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border: 1px solid #fcd34d;
+  border-radius: 14px;
+  background: #fffbeb;
+  padding: 10px 14px;
+  color: #78350f;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.demo-note::before {
+  content: "!";
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 999px;
+  background: #f59e0b;
+  color: #fff;
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.demo-note a { color: #78350f; }
+.demo-note a:hover { color: #5a1fe6; }
+
+/* У сітці контактної форми (2 колонки від md) попередження займає весь рядок */
+#feedbackForm > .demo-note { grid-column: 1 / -1; }
+
+/* Адмінка: демо-вхід під формою пароля */
+.admin-demo { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+.admin-demo__or { display: flex; align-items: center; gap: 12px; color: #6b7280; font-size: 13px; }
+.admin-demo__or::before, .admin-demo__or::after { content: ""; flex: 1; height: 1px; background: #e5defd; }
+.admin-demo__btn {
+  min-height: 48px; border: 2px solid #6b2fff; border-radius: 16px; background: #fff;
+  color: #5a1fe6; font-family: inherit; font-weight: 700; cursor: pointer; transition: background-color .2s;
+}
+.admin-demo__btn:hover { background: #f3efff; }
+.admin-demo__btn:disabled { cursor: wait; opacity: .8; }
+.admin-demo__btn:focus-visible { outline: 3px solid #3b82f6; outline-offset: 2px; }
+.admin-demo__hint { color: #4b5563; font-size: 13px; line-height: 1.5; }

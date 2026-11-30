@@ -34,6 +34,7 @@
 
 /* 4. Спільні компоненти */
 @import './components/ticker.css';
+@import './components/demo-note.css';
 
 /* 5. Анімації та продуктивність */
 @import './utilities/animations.css';

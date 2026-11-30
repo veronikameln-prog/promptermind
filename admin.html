@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Montserrat:wght@700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/main.css?v=20261130c">
+  <link rel="stylesheet" href="css/main.css?v=20261130d">
 </head>
 <body class="min-h-screen bg-brand-100 font-body text-gray-900 antialiased">
 
@@ -40,11 +40,20 @@
         <p class="min-h-[1.25em] text-sm font-medium text-red-600" id="login-error" role="alert" data-login-error></p>
         <button class="inline-flex min-h-12 items-center justify-center rounded-2xl bg-brand px-6 font-heading font-bold text-white transition hover:bg-brand-light disabled:cursor-wait disabled:opacity-80 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent" type="submit" data-login-submit>Увійти</button>
       </form>
+
+      <!-- Демо-вхід для відвідувачів портфоліо: без пароля, лише перегляд, контакти знеособлює сервер -->
+      <div class="admin-demo">
+        <p class="admin-demo__or"><span>або</span></p>
+        <button class="admin-demo__btn" type="button" aria-describedby="demo-hint" data-demo-login>Переглянути в демо-режимі</button>
+        <p class="admin-demo__hint" id="demo-hint">Без пароля, лише перегляд. Імена й контакти людей приховано, змінювати нічого не можна.</p>
+      </div>
     </section>
 
     <!-- ===== Панель ===== -->
     <div class="flex flex-col gap-6 [&[hidden]]:hidden" data-dashboard hidden>
       <h1 class="sr-only">Адмінка PrompterMind</h1>
+
+      <p class="demo-note [&[hidden]]:hidden" role="status" data-demo-banner hidden><span><strong>Демо-режим:</strong> лише перегляд. Імена, email, телефони й тексти повідомлень знеособлено сервером, зміна статусу й видалення вимкнені.</span></p>
 
       <!-- Розділи: заявки / реєстрації -->
       <nav class="flex gap-2 rounded-2xl bg-white p-1.5 shadow-soft" aria-label="Розділи адмінки">
@@ -130,6 +139,6 @@
     </li>
   </template>
 
-  <script type="module" src="src/js/pages/admin.js?v=20261130c"></script>
+  <script type="module" src="src/js/pages/admin.js?v=20261130d"></script>
 </body>
 </html>

@@ -28,7 +28,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Montserrat:wght@700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 
   <!-- Стилі: один зібраний файл — Tailwind + власні стилі (src/styles/). Збирання: npm run build:css -->
-  <link rel="stylesheet" href="css/main.css?v=20261130c">
+  <link rel="stylesheet" href="css/main.css?v=20261130d">
 </head>
 <body class="is-intensive bg-white font-body text-gray-900 antialiased">
   <!-- SVG-спрайт іконок (Tabler Icons, MIT) -->
@@ -60,6 +60,13 @@
   </svg>
 
   <a class="absolute -top-24 left-4 z-50 inline-flex min-h-11 items-center rounded-lg bg-brand px-4 text-white focus:top-4" href="#main">Перейти до основного змісту</a>
+
+  <!-- Демо-попередження: бренд вигаданий, а форми справжні — відвідувач має знати це до того, як щось заповнить -->
+  <div class="demo-strip" role="note">
+    <span class="demo-strip__tag">Демо</span>
+    <span>Це проєкт для портфоліо: школа, ціни, відгуки й інтенсив вигадані. Не залишай у формах реальних даних.</span>
+    <a href="legal.html">Детальніше</a>
+  </div>
 
   <!-- ========== Header ========== -->
   <header class="sticky top-0 z-40 border-b border-brand-200 bg-white transition-shadow duration-200 data-[scrolled=true]:bg-white/90 data-[scrolled=true]:shadow-[0_6px_24px_rgba(17,24,39,0.06)] data-[scrolled=true]:backdrop-blur-md" data-header>
@@ -407,11 +414,10 @@
           <p class="rounded-full bg-violet-100 px-3.5 py-1.5 font-heading text-xs font-bold uppercase tracking-wide text-brand md:px-4 md:text-[13px]">Місце</p>
           <h2 class="font-heading text-[30px] font-extrabold leading-tight md:text-4xl lg:text-5xl lg:leading-[1.1]" id="location-title">Де пройде інтенсив</h2>
           <ul class="mt-1 flex w-full flex-col divide-y divide-brand-200 rounded-2xl bg-brand-50 ring-1 ring-brand-200 md:mt-2 md:gap-3 md:divide-y-0 md:bg-transparent md:ring-0">
-            <li class="flex items-center gap-3 px-4 py-3 md:rounded-2xl md:bg-brand-50 md:p-4 md:ring-1 md:ring-brand-200"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-brand shadow-soft md:h-10 md:w-10" aria-hidden="true"><svg class="h-5 w-5"><use href="#icon-map-pin"></use></svg></span><span class="font-heading font-semibold">вул. Степана Бандери, 12, Львів</span></li>
+            <li class="flex items-center gap-3 px-4 py-3 md:rounded-2xl md:bg-brand-50 md:p-4 md:ring-1 md:ring-brand-200"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-brand shadow-soft md:h-10 md:w-10" aria-hidden="true"><svg class="h-5 w-5"><use href="#icon-map-pin"></use></svg></span><span class="font-heading font-semibold">Львів (адреса демонстраційна)</span></li>
             <li class="flex items-center gap-3 px-4 py-3 md:rounded-2xl md:bg-brand-50 md:p-4 md:ring-1 md:ring-brand-200"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-brand shadow-soft md:h-10 md:w-10" aria-hidden="true"><svg class="h-5 w-5"><use href="#icon-calendar"></use></svg></span><span class="font-heading font-semibold">Неділя, 21 березня 2027</span></li>
             <li class="flex items-center gap-3 px-4 py-3 md:rounded-2xl md:bg-brand-50 md:p-4 md:ring-1 md:ring-brand-200"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-brand shadow-soft md:h-10 md:w-10" aria-hidden="true"><svg class="h-5 w-5"><use href="#icon-clock"></use></svg></span><span class="font-heading font-semibold">10:00–17:00</span></li>
           </ul>
-          <a class="int-cta group/link mt-1 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl sm:w-auto md:mt-2 bg-gradient-to-br from-brand from-25% to-brand-light to-75% px-6 font-heading font-bold text-white shadow-btn transition duration-200 hover:-translate-y-0.5 hover:shadow-lift hover:brightness-110 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-accent" href="https://www.google.com/maps/dir/?api=1&amp;destination=%D0%B2%D1%83%D0%BB.+%D0%A1%D1%82%D0%B5%D0%BF%D0%B0%D0%BD%D0%B0+%D0%91%D0%B0%D0%BD%D0%B4%D0%B5%D1%80%D0%B8+12+%D0%9B%D1%8C%D0%B2%D1%96%D0%B2" target="_blank" rel="noopener">Прокласти маршрут<span class="sr-only"> (відкриється в новій вкладці)</span><svg class="h-4 w-4 transition-transform duration-200 group-hover/link:translate-x-1" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
         </header>
 
         <div class="flex min-w-0 flex-col gap-6">
@@ -421,12 +427,12 @@
                title — підпис для скрінрідерів, loading="lazy" — карта вантажиться лише біля екрана. -->
           <figure class="flex flex-col gap-3" data-reveal>
             <iframe class="h-64 w-full rounded-[--media-radius] border-2 border-brand-200 shadow-[--media-shadow] sm:h-80 md:h-[400px]"
-              src="https://maps.google.com/maps?q=%D0%B2%D1%83%D0%BB.%20%D0%A1%D1%82%D0%B5%D0%BF%D0%B0%D0%BD%D0%B0%20%D0%91%D0%B0%D0%BD%D0%B4%D0%B5%D1%80%D0%B8%2C%2012%2C%20%D0%9B%D1%8C%D0%B2%D1%96%D0%B2&amp;z=16&amp;hl=uk&amp;output=embed"
-              title="Карта Google: місце проведення інтенсиву, вул. Степана Бандери, 12, Львів"
+              src="https://maps.google.com/maps?q=%D0%9B%D1%8C%D0%B2%D1%96%D0%B2&amp;z=12&amp;hl=uk&amp;output=embed"
+              title="Карта Google: місце проведення інтенсиву, Львів (адреса демонстраційна)"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
               allowfullscreen></iframe>
-            <figcaption class="text-sm text-gray-600">21 березня 2027, 10:00–17:00 · вул. Степана Бандери, 12, Львів</figcaption>
+            <figcaption class="text-sm text-gray-600">21 березня 2027, 10:00–17:00 · Львів (адреса демонстраційна)</figcaption>
           </figure>
 
           <!-- ===== МЕДІАІНТЕГРАЦІЯ 4: динамічний інформер погоди =====
@@ -463,6 +469,7 @@
              Сервер ще раз перевіряє дані, рахує вільні місця й не пускає двічі той самий контакт. -->
         <div class="w-full max-w-lg rounded-3xl bg-white p-6 text-left text-gray-900 shadow-[0_8px_12px_rgba(0,0,0,0.15)] md:p-8" data-reveal>
           <form class="flex flex-col gap-4 [&[hidden]]:hidden" novalidate aria-labelledby="register-title" data-reg-form data-event="intensive-2027">
+            <p class="demo-note"><span>Демо-проєкт: цього інтенсиву не існує, але заявка справді збережеться в базі. Для перевірки введи тестові дані. <a href="legal.html#privacy">Що відбувається з даними</a></span></p>
             <div class="flex flex-col gap-1.5">
               <label class="font-heading text-sm font-semibold" for="reg-name">Ім'я учасника</label>
               <input class="min-h-12 rounded-xl border-2 border-brand-200 px-4 text-[15px] transition-colors focus:border-brand focus:outline-none aria-[invalid=true]:border-red-500" id="reg-name" name="name" type="text" autocomplete="name" required maxlength="50" placeholder="Як звати учасника?" aria-describedby="reg-error">
@@ -574,6 +581,6 @@
   </footer>
 
   <!-- Уся логіка — у src/js/ (ES-модулі); точка входу сторінки: -->
-  <script type="module" src="src/js/pages/intensive.js?v=20261130c"></script>
+  <script type="module" src="src/js/pages/intensive.js?v=20261130d"></script>
 </body>
 </html>

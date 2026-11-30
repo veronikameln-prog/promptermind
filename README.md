@@ -1,7 +1,7 @@
 # PrompterMind — лендинг AI-курсу для підлітків
 
 **Демо:** https://veronikameln-prog.github.io/promptermind-new/ · [сторінка інтенсиву](https://veronikameln-prog.github.io/promptermind-new/intensive.html)<br>
-**Бекенд:** [promptermind-api](https://github.com/veronikameln-prog/promptermind-api) · [документація API (Swagger)](https://promptermind-api.onrender.com/api/docs/)
+**Бекенд:** [promptermind-api](https://github.com/veronikameln-prog/promptermind-api) · [документація API (Swagger)](https://promptermind-api.onrender.com/api/docs/) · [адмінка в демо-режимі](https://veronikameln-prog.github.io/promptermind-new/admin.html?demo)
 
 Адаптивний лендинг вигаданої онлайн-школи штучного інтелекту для підлітків 13–17 років і окрема сторінка одноденного офлайн-інтенсиву у Львові. Форми працюють по-справжньому: заявки й реєстрації йдуть на власний бекенд, зберігаються в PostgreSQL, а переглядати їх можна в адмінці. Pet-проєкт для портфоліо: дизайн, верстка, фронтенд і бекенд — мої, без фреймворків і конструкторів на фронтенді.
 
@@ -38,6 +38,7 @@ admin.html ──► вхід за паролем ──► токен (8 год
 
 - Сервер перевіряє все повторно — валідація на фронтенді лише для зручності.
 - Безкоштовний сервер на Render «засинає»: якщо відповідь затримується, форма пише, що сервер прокидається, а не зависає мовчки.
+- **Демо-вхід в адмінку** ([admin.html?demo](https://veronikameln-prog.github.io/promptermind-new/admin.html?demo)) — без пароля, лише перегляд: сервер видає токен з роллю `demo`, знеособлює імена, email, телефони й тексти заявок і відповідає 403 на будь-яку зміну.
 - Адмінка — окрема сторінка без посилань із сайту й `noindex`. Без правильного пароля API не віддає жодних даних; токен зберігається лише до закриття вкладки, після 5 невдалих спроб вхід блокується на 15 хвилин.
 
 <p>

@@ -14,6 +14,7 @@ import { initPlannerDock } from '../components/planner-dock.js';
 import { initLeadModal } from '../components/lead-modal.js';
 import { initFeedbackForm } from '../components/feedback-form.js';
 import { initWorksSlider, initGallery, initHeroTyped } from '../components/plugins.js';
+import { initServerWarmup } from '../components/server-warmup.js';
 
 boot([
   ...layoutComponents,
@@ -29,5 +30,6 @@ boot([
   initLeadModal,
   initFeedbackForm,
   initWorksSlider,
-  initGallery
+  initGallery,
+  initServerWarmup
 ]);

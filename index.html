@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Montserrat:wght@500;600;700;800&family=Roboto:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Montserrat:wght@500;600;700;800&family=Roboto:wght@400;500&display=swap"></noscript>
   <!-- Стилі: один зібраний файл — Tailwind + Swiper/Fancybox + власні стилі (src/styles/). Збирання: npm run build:css -->
-  <link rel="stylesheet" href="css/main.css?v=20261130c">
+  <link rel="stylesheet" href="css/main.css?v=20261130d">
   <!-- JS плагінів вантажиться з jsDelivr (кінець body, defer) — з'єднання встановлюється заздалегідь -->
 </head>
 <body class="bg-white font-body text-gray-900 antialiased">
@@ -69,6 +69,13 @@
   </svg>
 
   <a class="absolute -top-24 left-4 z-50 inline-flex min-h-[44px] items-center rounded-lg bg-brand px-4 text-white focus:top-4" href="#main">Перейти до основного змісту</a>
+
+  <!-- Демо-попередження: бренд вигаданий, а форми справжні — відвідувач має знати це до того, як щось заповнить -->
+  <div class="demo-strip" role="note">
+    <span class="demo-strip__tag">Демо</span>
+    <span>Це проєкт для портфоліо: школа, ціни, відгуки й інтенсив вигадані. Не залишай у формах реальних даних.</span>
+    <a href="legal.html">Детальніше</a>
+  </div>
 
   <!-- ========== Header ========== -->
   <header class="sticky top-0 z-40 border-b border-brand-200 bg-white transition-shadow duration-200 data-[scrolled=true]:bg-white/90 data-[scrolled=true]:shadow-[0_6px_24px_rgba(17,24,39,0.06)] data-[scrolled=true]:backdrop-blur-md" data-header>
@@ -1276,6 +1283,7 @@
           <form class="relative grid grid-cols-1 gap-x-5 gap-y-5 md:grid-cols-2" id="feedbackForm" action="#" method="post" novalidate aria-labelledby="contact-title" data-feedback-form>
             <!-- Пастка для ботів: людина цього поля не бачить, бот заповнює — сервер таку заявку тихо відкидає -->
             <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+            <p class="demo-note"><span>Демо-проєкт: школи PrompterMind не існує, але заявка справді збережеться в базі. Для перевірки введи тестові дані. <a href="legal.html#privacy">Що відбувається з даними</a></span></p>
             <!-- Ім'я -->
             <div class="flex flex-col gap-1.5">
               <label class="font-heading text-sm font-semibold text-gray-900" for="username">Ім'я <span class="text-red-600" aria-hidden="true">*</span></label>
@@ -1566,6 +1574,7 @@
       </template>
 
       <div class="flex flex-col gap-4 [&[hidden]]:hidden" data-lead-fields>
+        <p class="demo-note"><span>Демо-проєкт: школи PrompterMind не існує, але заявка справді збережеться в базі. Для перевірки введи тестові дані. <a href="legal.html#privacy">Що відбувається з даними</a></span></p>
         <div class="flex flex-col gap-1.5">
           <label class="font-heading text-sm font-semibold" for="lead-name">Ім'я</label>
           <input class="min-h-12 rounded-xl border-2 border-brand-200 px-4 text-[15px] transition-colors focus:border-brand focus:outline-none aria-[invalid=true]:border-red-500" id="lead-name" name="name" type="text" autocomplete="given-name" required maxlength="50" placeholder="Як до тебе звертатися?" aria-describedby="lead-error">
@@ -1635,6 +1644,6 @@
 
   <!-- Скрипти плагінів через CDN — у кінці body з defer. Модуль сторінки (type="module" теж відкладений)
        виконується після них, тож Swiper / Fancybox / Typed уже доступні. Уся логіка — у src/js/ -->
-  <script type="module" src="src/js/pages/home.js?v=20261130c"></script>
+  <script type="module" src="src/js/pages/home.js?v=20261130d"></script>
 </body>
 </html>

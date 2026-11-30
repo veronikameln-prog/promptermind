@@ -5,10 +5,12 @@
 import { qs, qsa, cloneTemplate } from '../core/dom.js';
 import { formatUAH, plural } from '../utils/format.js';
 import {
-  adminLogin, adminListLeads, adminSetLeadStatus, adminListRegistrations, adminDeleteRegistration, SLOW_AFTER_MS
+  adminLogin, adminDemoLogin, adminListLeads, adminSetLeadStatus, adminListRegistrations, adminDeleteRegistration, SLOW_AFTER_MS
 } from '../services/api.js';
+import { initServerWarmup } from '../components/server-warmup.js';
 
 const TOKEN_KEY = 'pm-admin-token';
+const ROLE_KEY = 'pm-admin-role';
 
 const LABELS = {
   type: { question: 'Питання', trial: 'Пробний урок' },
@@ -22,19 +24,34 @@ const dateTime = new Intl.DateTimeFormat('uk-UA', { day: 'numeric', month: 'long
 
 /* ---------- Токен (sessionStorage може бути недоступним — тоді живемо в пам'яті) ---------- */
 let memoryToken = null;
+let memoryRole = null;
 const storage = {
   get() {
     try { return window.sessionStorage.getItem(TOKEN_KEY); } catch { return memoryToken; }
   },
-  set(token) {
+  /** 'admin' | 'demo' — лише для інтерфейсу; що дозволено, вирішує сервер за підписаним токеном */
+  role() {
+    try { return window.sessionStorage.getItem(ROLE_KEY) || 'admin'; } catch { return memoryRole || 'admin'; }
+  },
+  set(token, role = 'admin') {
     memoryToken = token;
-    try { window.sessionStorage.setItem(TOKEN_KEY, token); } catch { /* приватний режим */ }
+    memoryRole = role;
+    try {
+      window.sessionStorage.setItem(TOKEN_KEY, token);
+      window.sessionStorage.setItem(ROLE_KEY, role);
+    } catch { /* приватний режим */ }
   },
   clear() {
     memoryToken = null;
-    try { window.sessionStorage.removeItem(TOKEN_KEY); } catch { /* приватний режим */ }
+    memoryRole = null;
+    try {
+      window.sessionStorage.removeItem(TOKEN_KEY);
+      window.sessionStorage.removeItem(ROLE_KEY);
+    } catch { /* приватний режим */ }
   }
 };
+
+const isDemo = () => storage.role() === 'demo';
 
 const el = {
   login: qs('[data-login]'),
@@ -42,6 +59,8 @@ const el = {
   loginError: qs('[data-login-error]'),
   loginSubmit: qs('[data-login-submit]'),
   password: qs('#admin-password'),
+  demoLogin: qs('[data-demo-login]'),
+  demoBanner: qs('[data-demo-banner]'),
   dashboard: qs('[data-dashboard]'),
   logout: qs('[data-logout]'),
   error: qs('[data-error]'),
@@ -75,6 +94,7 @@ function showLogin(message = '') {
 }
 
 function showDashboard() {
+  el.demoBanner.hidden = !isDemo();
   el.login.hidden = true;
   el.dashboard.hidden = false;
   el.logout.hidden = false;
@@ -129,6 +149,30 @@ el.loginForm.addEventListener('submit', async (event) => {
     el.loginSubmit.textContent = 'Увійти';
   }
 });
+
+/** Демо-вхід: сервер видає токен «лише перегляд» на 1 годину */
+async function enterDemo() {
+  el.demoLogin.disabled = true;
+  el.demoLogin.textContent = 'Відкриваємо демо…';
+  el.loginError.textContent = '';
+  const slowTimer = window.setTimeout(() => {
+    el.loginError.textContent = 'Сервер прокидається після перерви — це може зайняти до хвилини…';
+  }, SLOW_AFTER_MS);
+  try {
+    const { token } = await adminDemoLogin();
+    storage.set(token, 'demo');
+    el.loginError.textContent = '';
+    showDashboard();
+  } catch (error) {
+    el.loginError.textContent = error.message;
+  } finally {
+    window.clearTimeout(slowTimer);
+    el.demoLogin.disabled = false;
+    el.demoLogin.textContent = 'Переглянути в демо-режимі';
+  }
+}
+
+el.demoLogin.addEventListener('click', enterDemo);
 
 el.password.addEventListener('input', () => el.password.removeAttribute('aria-invalid'));
 el.logout.addEventListener('click', () => showLogin());
@@ -187,6 +231,10 @@ function renderLead(lead) {
   const select = qs('[data-lead-status]', card);
   select.value = lead.status;
   select.setAttribute('aria-label', 'Статус заявки №' + lead.id);
+  if (isDemo()) {
+    select.disabled = true;
+    select.title = 'У демо-режимі зміни вимкнено';
+  }
   select.addEventListener('change', async () => {
     const previous = lead.status;
     select.disabled = true;
@@ -251,6 +299,10 @@ function renderRegistration(reg) {
   qs('[data-reg-name]', item).textContent = reg.name + ', ' + reg.age + ' р.';
   qs('[data-reg-meta]', item).textContent = reg.contact + ' · заповнює: ' + LABELS.who[reg.who].toLowerCase() + ' · ' + dateTime.format(new Date(reg.createdAt));
   const button = qs('[data-reg-delete]', item);
+  if (isDemo()) {
+    button.remove(); // у демо видаляти не можна (сервер усе одно відповість 403)
+    return item;
+  }
   button.setAttribute('aria-label', 'Видалити реєстрацію: ' + reg.name);
   button.addEventListener('click', async () => {
     if (!window.confirm('Видалити реєстрацію «' + reg.name + ' (' + reg.contact + ')»? Місце звільниться.')) return;
@@ -284,5 +336,11 @@ async function loadRegistrations() {
 
 /* ---------- Старт ---------- */
 
-if (storage.get()) showDashboard();
-else showLogin();
+initServerWarmup(); // поки вводиш пароль, сервер прокидається
+// admin.html?demo — пряме посилання на демо (для README і резюме)
+const wantsDemo = new URLSearchParams(window.location.search).has('demo');
+if (storage.get() && (!wantsDemo || isDemo())) showDashboard();
+else if (wantsDemo) {
+  showLogin();
+  enterDemo();
+} else showLogin();
