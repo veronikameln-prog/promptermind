@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Montserrat:wght@500;600;700;800&family=Roboto:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Montserrat:wght@500;600;700;800&family=Roboto:wght@400;500&display=swap"></noscript>
   <!-- Стилі: один зібраний файл — Tailwind + Swiper/Fancybox + власні стилі (src/styles/). Збирання: npm run build:css -->
-  <link rel="stylesheet" href="css/main.css?v=20261130b">
+  <link rel="stylesheet" href="css/main.css?v=20261130c">
   <!-- JS плагінів вантажиться з jsDelivr (кінець body, defer) — з'єднання встановлюється заздалегідь -->
 </head>
 <body class="bg-white font-body text-gray-900 antialiased">
@@ -51,7 +51,6 @@
     <symbol id="icon-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/> <path d="M12 7a5 5 0 1 0 5 5"/> <path d="M13 3.055a9 9 0 1 0 7.941 7.945"/> <path d="M15 6v3h3l3 -3h-3v-3z"/> <path d="M15 9l-3 3"/></symbol>
     <symbol id="icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z"/> <path d="M3 7l9 6l9 -6"/></symbol>
     <symbol id="icon-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></symbol>
-    <symbol id="icon-telegram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"/></symbol>
     <symbol id="icon-school" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6"/> <path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4"/></symbol>
     <symbol id="icon-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l4.553 -2.276a1 1 0 0 1 1.447 .894v6.764a1 1 0 0 1 -1.447 .894l-4.553 -2.276v-4z"/> <path d="M3 6m0 2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z"/></symbol>
     <symbol id="icon-check" viewBox="0 0 24 24" fill="currentColor"><path d="M17 3.34a10 10 0 1 1 -14.995 8.984l-.005 -.324l.005 -.324a10 10 0 0 1 14.995 -8.336zm-1.293 5.953a1 1 0 0 0 -1.32 -.083l-.094 .083l-3.293 3.292l-1.293 -1.292l-.094 -.083a1 1 0 0 0 -1.403 1.403l.083 .094l2 2l.094 .083a1 1 0 0 0 1.226 0l.094 -.083l4 -4l.083 -.094a1 1 0 0 0 -.083 -1.32z"/></symbol>
@@ -1172,7 +1171,7 @@
             <p class="relative leading-relaxed text-violet-100">Напиши нам — наставник відповість і допоможе обрати модуль.</p>
             <div class="relative flex w-full flex-col gap-3 sm:flex-row">
               <a class="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-white px-6 font-heading font-bold text-brand transition duration-200 hover:-translate-y-0.5 hover:bg-violet-100 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white" href="#contact" data-lead="consult">Консультація</a>
-              <a class="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border-2 border-white/40 px-6 font-heading font-semibold text-white transition duration-200 hover:bg-white/10 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white" href="https://t.me/promptermind"><svg class="h-5 w-5" aria-hidden="true"><use href="#icon-telegram"></use></svg>Telegram</a>
+              <a class="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border-2 border-white/40 px-6 font-heading font-semibold text-white transition duration-200 hover:bg-white/10 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white" href="#contact"><svg class="h-5 w-5" aria-hidden="true"><use href="#icon-mail"></use></svg>Написати нам</a>
             </div>
           </aside>
         </div>
@@ -1368,23 +1367,23 @@
 
         <ul class="flex flex-col gap-4" aria-label="Способи зв'язку">
           <li data-reveal>
-            <a class="group flex items-center gap-4 rounded-3xl border-2 border-brand-200 bg-brand-50 p-5 transition duration-300 hover:-translate-y-1 hover:border-violet-300 hover:bg-white hover:shadow-lift focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent md:p-6" href="https://t.me/promptermind">
-              <span class="ct-ico ct-ico--tg" aria-hidden="true"><svg class="h-7 w-7"><use href="#icon-telegram"></use></svg></span>
+            <a class="group flex items-center gap-4 rounded-3xl border-2 border-brand-200 bg-brand-50 p-5 transition duration-300 hover:-translate-y-1 hover:border-violet-300 hover:bg-white hover:shadow-lift focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent md:p-6" href="#contact" data-lead="trial">
+              <span class="ct-ico ct-ico--phone" aria-hidden="true"><svg class="h-7 w-7"><use href="#icon-rocket"></use></svg></span>
               <span class="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span class="font-heading text-lg font-extrabold">Telegram</span>
-                <span class="text-sm text-gray-600">Найшвидша відповідь</span>
-                <span class="break-all font-heading text-[15px] font-semibold text-brand">@promptermind</span>
+                <span class="font-heading text-lg font-extrabold">Пробний урок</span>
+                <span class="text-sm text-gray-600">Безкоштовно — наставник підбере зручний час</span>
+                <span class="font-heading text-[15px] font-semibold text-brand">Записатися</span>
               </span>
               <svg class="h-5 w-5 shrink-0 text-brand transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true"><use href="#icon-arrow"></use></svg>
             </a>
           </li>
           <li data-reveal>
-            <a class="group flex items-center gap-4 rounded-3xl border-2 border-brand-200 bg-brand-50 p-5 transition duration-300 hover:-translate-y-1 hover:border-violet-300 hover:bg-white hover:shadow-lift focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent md:p-6" href="mailto:hello@promptermind.ua">
-              <span class="ct-ico ct-ico--mail" aria-hidden="true"><svg class="h-7 w-7"><use href="#icon-mail"></use></svg></span>
+            <a class="group flex items-center gap-4 rounded-3xl border-2 border-brand-200 bg-brand-50 p-5 transition duration-300 hover:-translate-y-1 hover:border-violet-300 hover:bg-white hover:shadow-lift focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent md:p-6" href="intensive.html#register">
+              <span class="ct-ico ct-ico--mail" aria-hidden="true"><svg class="h-7 w-7"><use href="#icon-ticket"></use></svg></span>
               <span class="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span class="font-heading text-lg font-extrabold">Email</span>
-                <span class="text-sm text-gray-600">Відповідаємо протягом робочого дня</span>
-                <span class="break-all font-heading text-[15px] font-semibold text-brand">hello@promptermind.ua</span>
+                <span class="font-heading text-lg font-extrabold">ШІ-інтенсив у Львові</span>
+                <span class="text-sm text-gray-600">21 березня, один день — безкоштовно</span>
+                <span class="font-heading text-[15px] font-semibold text-brand">Зареєструватися</span>
               </span>
               <svg class="h-5 w-5 shrink-0 text-brand transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true"><use href="#icon-arrow"></use></svg>
             </a>
@@ -1523,11 +1522,12 @@
           </nav>
 
           <section class="col-span-2 flex flex-col gap-3 sm:col-span-1" aria-labelledby="footer-contacts">
-            <h2 class="font-heading text-xs font-bold uppercase tracking-wider text-white" id="footer-contacts">Контакти</h2>
-            <address class="flex flex-col not-italic">
-              <a class="inline-flex min-h-10 items-center gap-2.5 break-all text-sm transition-colors duration-200 hover:text-white focus-visible:text-white focus-visible:underline focus-visible:underline-offset-4 focus-visible:outline-none lg:min-h-8" href="mailto:hello@promptermind.ua"><svg class="h-4 w-4 shrink-0 text-violet-300" aria-hidden="true"><use href="#icon-mail"></use></svg>hello@promptermind.ua</a>
-              <a class="inline-flex min-h-10 items-center gap-2.5 text-sm transition-colors duration-200 hover:text-white focus-visible:text-white focus-visible:underline focus-visible:underline-offset-4 focus-visible:outline-none lg:min-h-8" href="https://t.me/promptermind"><svg class="h-4 w-4 shrink-0 text-violet-300" aria-hidden="true"><use href="#icon-telegram"></use></svg>@promptermind</a>
-            </address>
+            <h2 class="font-heading text-xs font-bold uppercase tracking-wider text-white" id="footer-contacts">Зв'язатися</h2>
+            <!-- Окремих пошти й Telegram у демо-проєкту немає — усі звернення йдуть через форми сайту -->
+            <div class="flex flex-col">
+              <a class="inline-flex min-h-10 items-center gap-2.5 text-sm transition-colors duration-200 hover:text-white focus-visible:text-white focus-visible:underline focus-visible:underline-offset-4 focus-visible:outline-none lg:min-h-8" href="#contact"><svg class="h-4 w-4 shrink-0 text-violet-300" aria-hidden="true"><use href="#icon-mail"></use></svg>Написати нам</a>
+              <a class="inline-flex min-h-10 items-center gap-2.5 text-sm transition-colors duration-200 hover:text-white focus-visible:text-white focus-visible:underline focus-visible:underline-offset-4 focus-visible:outline-none lg:min-h-8" href="#contact" data-lead="trial"><svg class="h-4 w-4 shrink-0 text-violet-300" aria-hidden="true"><use href="#icon-rocket"></use></svg>Пробний урок</a>
+            </div>
           </section>
         </div>
       </div>
@@ -1635,6 +1635,6 @@
 
   <!-- Скрипти плагінів через CDN — у кінці body з defer. Модуль сторінки (type="module" теж відкладений)
        виконується після них, тож Swiper / Fancybox / Typed уже доступні. Уся логіка — у src/js/ -->
-  <script type="module" src="src/js/pages/home.js?v=20261130b"></script>
+  <script type="module" src="src/js/pages/home.js?v=20261130c"></script>
 </body>
 </html>

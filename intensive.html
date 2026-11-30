@@ -28,7 +28,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Montserrat:wght@700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 
   <!-- Стилі: один зібраний файл — Tailwind + власні стилі (src/styles/). Збирання: npm run build:css -->
-  <link rel="stylesheet" href="css/main.css?v=20261130b">
+  <link rel="stylesheet" href="css/main.css?v=20261130c">
 </head>
 <body class="is-intensive bg-white font-body text-gray-900 antialiased">
   <!-- SVG-спрайт іконок (Tabler Icons, MIT) -->
@@ -41,7 +41,6 @@
     <symbol id="icon-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/> <path d="M12 7a5 5 0 1 0 5 5"/> <path d="M13 3.055a9 9 0 1 0 7.941 7.945"/> <path d="M15 6v3h3l3 -3h-3v-3z"/> <path d="M15 9l-3 3"/></symbol>
     <symbol id="icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z"/> <path d="M3 7l9 6l9 -6"/></symbol>
     <symbol id="icon-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></symbol>
-    <symbol id="icon-telegram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"/></symbol>
     <symbol id="icon-facebook" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3"/></symbol>
     <symbol id="icon-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11v5"/> <path d="M8 8v.01"/> <path d="M12 16v-5"/> <path d="M16 16v-3a2 2 0 1 0 -4 0"/> <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z"/></symbol>
     <symbol id="icon-x-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/> <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></symbol>
@@ -519,12 +518,12 @@
       <section class="flex flex-col gap-4 rounded-3xl bg-gradient-to-br from-brand to-indigo-600 p-5 md:flex-row md:gap-6 md:items-center md:justify-between md:p-10" aria-labelledby="footer-contacts">
         <div class="flex flex-col gap-2">
           <h2 class="font-heading text-xl font-extrabold text-white md:text-3xl" id="footer-contacts">Залишились питання?</h2>
-          <p class="text-violet-100">Пиши — відповімо протягом дня.</p>
+          <p class="text-violet-100">Напиши через форму на сайті — відповімо протягом робочого дня.</p>
         </div>
-        <address class="flex flex-col gap-2 not-italic sm:flex-row sm:flex-wrap sm:gap-3">
-          <a class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-white/10 px-4 font-heading text-sm font-semibold text-white ring-1 ring-white/20 transition duration-200 hover:bg-white hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white" href="mailto:hello@promptermind.ua"><svg class="h-4 w-4" aria-hidden="true"><use href="#icon-mail"></use></svg>hello@promptermind.ua</a>
-          <a class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-white/10 px-4 font-heading text-sm font-semibold text-white ring-1 ring-white/20 transition duration-200 hover:bg-white hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white" href="https://t.me/promptermind"><svg class="h-4 w-4" aria-hidden="true"><use href="#icon-telegram"></use></svg>@promptermind</a>
-        </address>
+        <!-- Окремих пошти й Telegram у демо-проєкту немає — звернення йдуть через форму «Контакти» на головній -->
+        <div class="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-3">
+          <a class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-white/10 px-4 font-heading text-sm font-semibold text-white ring-1 ring-white/20 transition duration-200 hover:bg-white hover:text-brand focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white" href="index.html#contact"><svg class="h-4 w-4" aria-hidden="true"><use href="#icon-mail"></use></svg>Написати нам</a>
+        </div>
       </section>
 
       <div class="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)] md:gap-10 lg:gap-8">
@@ -575,6 +574,6 @@
   </footer>
 
   <!-- Уся логіка — у src/js/ (ES-модулі); точка входу сторінки: -->
-  <script type="module" src="src/js/pages/intensive.js?v=20261130b"></script>
+  <script type="module" src="src/js/pages/intensive.js?v=20261130c"></script>
 </body>
 </html>
