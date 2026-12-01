@@ -49,6 +49,15 @@ describe('checkShortForm (вікно заявки й реєстрація)', () 
     assert.equal(checkShortForm({ name: 'Олег', contact: '@olegko', consent: false }).field, 'consent');
   });
 
+  it('повертає всі помилки одразу, щоб підсвітити кожне неправильне поле', () => {
+    assert.deepEqual(Object.keys(checkShortForm({ name: '', contact: '', consent: false }).errors), ['name', 'contact', 'consent']);
+    assert.deepEqual(checkShortForm({ name: 'Олег', contact: 'abc', consent: false }).errors, {
+      contact: 'Телефон у форматі +380XXXXXXXXX або нікнейм @nickname.',
+      consent: checkShortForm({ name: 'Олег', contact: '@olegko', consent: false }).message
+    });
+    assert.equal(checkShortForm({ name: 'Олег', contact: '@olegko', consent: true }).errors, undefined);
+  });
+
   it('валідна форма: телефон приведено до +380, нікнейм — як є', () => {
     assert.deepEqual(checkShortForm({ name: 'Олег', contact: ' 050 123 45 67 ', consent: true }), { contact: '+380501234567' });
     assert.deepEqual(checkShortForm({ name: 'Олег', contact: '@olegko ', consent: true }), { contact: '@olegko' });

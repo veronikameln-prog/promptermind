@@ -90,15 +90,21 @@ export const rules = Object.freeze({
 });
 
 /** Коротка форма «ім'я + Telegram/телефон + згода» (вікно заявки й реєстрація на інтенсив).
- *  Перевіряє поля по черзі, як їх бачить людина. Повертає першу помилку { field, message }
- *  або { contact } — контакт, приведений до +380…, якщо це телефон. */
+ *  Перевіряє всі поля. Якщо є помилки — { field, message } першої (у порядку полів на екрані)
+ *  і errors — усі помилки { name?, contact?, consent? }; інакше { contact } — контакт,
+ *  приведений до +380…, якщо це телефон. */
 export function checkShortForm({ name, contact, consent }) {
+  // Перевіряємо всі поля одразу, щоб показати користувачу все, що треба виправити, а не по одному
+  const errors = {};
   const nameError = rules.name(name);
-  if (nameError) return { field: 'name', message: nameError };
+  if (nameError) errors.name = nameError;
   const contactError = rules.contact(contact);
-  if (contactError) return { field: 'contact', message: contactError };
+  if (contactError) errors.contact = contactError;
   const consentError = rules.consent(consent);
-  if (consentError) return { field: 'consent', message: consentError };
+  if (consentError) errors.consent = consentError;
+
+  const [first] = Object.keys(errors);
+  if (first) return { field: first, message: errors[first], errors };
   const value = contact.trim();
   return { contact: value.startsWith('@') ? value : normalizePhone(value) };
 }

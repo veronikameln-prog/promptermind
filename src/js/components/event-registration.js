@@ -6,6 +6,7 @@
 
 import { qs } from '../core/dom.js';
 import { createSubmitter, SLOW_SERVER_MESSAGE } from '../core/submit.js';
+import { createFieldErrors } from '../core/field-errors.js';
 import { checkShortForm } from '../domain/validation.js';
 import { getEvent, registerForEvent } from '../services/api.js';
 import { plural } from '../utils/format.js';
@@ -50,24 +51,13 @@ export function initEventRegistration() {
   // Якщо сервер недоступний — лишаємо загальний текст, форма все одно працює
   getEvent(slug).then(showSeats).catch(() => {});
 
-  function fail(field, message) {
-    el.error.textContent = message;
-    if (field) {
-      field.setAttribute('aria-invalid', 'true');
-      field.focus();
-    }
-  }
-
-  [el.name, el.contact].forEach((input) => input.addEventListener('input', () => {
-    input.removeAttribute('aria-invalid');
-    el.error.textContent = '';
-  }));
+  const errors = createFieldErrors(el.error, { name: el.name, contact: el.contact, consent: el.consent });
 
   const submitter = createSubmitter({
     button: el.submit,
     label: el.label,
     idleText: 'Зареєструватися',
-    onSlow: () => { el.error.textContent = SLOW_SERVER_MESSAGE; }
+    onSlow: () => errors.message(SLOW_SERVER_MESSAGE)
   });
 
   form.addEventListener('submit', (event) => {
@@ -75,9 +65,9 @@ export function initEventRegistration() {
     if (submitter.busy) return;
 
     const checked = checkShortForm({ name: el.name.value, contact: el.contact.value, consent: el.consent.checked });
-    if (checked.field) return fail(el[checked.field], checked.message);
+    if (checked.errors) return errors.show(checked.errors);
     el.contact.value = checked.contact;
-    el.error.textContent = '';
+    errors.reset();
 
     submitter.run(register);
   });
@@ -92,7 +82,7 @@ export function initEventRegistration() {
         consent: el.consent.checked,
         website: form.elements.website ? form.elements.website.value : ''
       });
-      el.error.textContent = '';
+      errors.reset();
       form.reset();
       form.hidden = true;
       el.success.hidden = false;
@@ -100,11 +90,8 @@ export function initEventRegistration() {
       if (typeof result.seatsLeft === 'number') el.seats.textContent = seatsText(result.seatsLeft);
     } catch (error) {
       if (error.code === 'EVENT_FULL' || error.code === 'REGISTRATION_CLOSED') return close(error.message);
-      const fields = error.fields || {};
-      if (fields.name) return fail(el.name, fields.name);
-      if (fields.contact || error.code === 'ALREADY_REGISTERED') return fail(el.contact, fields.contact || error.message);
-      const first = Object.values(fields)[0];
-      fail(null, first ? 'Не вдалося надіслати: ' + first : error.message);
+      if (error.code === 'ALREADY_REGISTERED') return errors.show({ contact: error.message });
+      errors.fromServer(error);
     }
   }
 }

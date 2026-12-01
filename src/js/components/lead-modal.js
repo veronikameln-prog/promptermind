@@ -7,6 +7,7 @@
 
 import { qs, qsa, cloneTemplate } from '../core/dom.js';
 import { createSubmitter, SLOW_SERVER_MESSAGE } from '../core/submit.js';
+import { createFieldErrors } from '../core/field-errors.js';
 import { checkShortForm } from '../domain/validation.js';
 import { courseStore, selectPlan } from '../store/course-store.js';
 import { orderSummaryRows } from '../domain/plan-summary.js';
@@ -102,17 +103,13 @@ export function initLeadModal() {
 
     el.fields.hidden = false;
     el.success.hidden = true;
-    el.error.textContent = '';
+    errors.reset();
     opener = trigger;
     modal.showModal();
     el.name.focus();
   }
 
-  function fail(field, message) {
-    el.error.textContent = message;
-    field.setAttribute('aria-invalid', 'true');
-    field.focus();
-  }
+  const errors = createFieldErrors(el.error, { name: el.name, contact: el.contact, consent: el.consent });
 
   document.addEventListener('click', (event) => {
     const trigger = event.target.closest('[data-lead]');
@@ -132,17 +129,10 @@ export function initLeadModal() {
     if (opener) opener.focus();
   });
 
-  [el.name, el.contact].forEach((input) => {
-    input.addEventListener('input', () => {
-      input.removeAttribute('aria-invalid');
-      el.error.textContent = '';
-    });
-  });
-
   const submitter = createSubmitter({
     button: el.submit,
     idleText: 'Надіслати заявку',
-    onSlow: () => { el.error.textContent = SLOW_SERVER_MESSAGE; }
+    onSlow: () => errors.message(SLOW_SERVER_MESSAGE)
   });
 
   form.addEventListener('submit', (event) => {
@@ -150,11 +140,9 @@ export function initLeadModal() {
     if (submitter.busy) return; // захист від повторного натискання
     // Ті самі правила, що й у формі зворотного зв'язку і реєстрації (domain/validation.js)
     const checked = checkShortForm({ name: el.name.value, contact: el.contact.value, consent: el.consent.checked });
-    if (checked.field) return fail(el[checked.field], checked.message);
+    if (checked.errors) return errors.show(checked.errors);
     el.contact.value = checked.contact;
-    el.name.removeAttribute('aria-invalid');
-    el.contact.removeAttribute('aria-invalid');
-    el.error.textContent = '';
+    errors.reset();
 
     submitter.run(send);
   });
@@ -172,18 +160,14 @@ export function initLeadModal() {
         plan: withPlan ? planPayload() : undefined,
         website: el.honeypot ? el.honeypot.value : ''
       });
-      el.error.textContent = '';
+      errors.reset();
       el.fields.hidden = true;
       el.summary.hidden = true;
       el.success.hidden = false;
       form.reset();
       qs('[data-lead-close]', el.success).focus();
     } catch (error) {
-      const fieldErrors = error.fields || {};
-      const target = fieldErrors.name ? el.name : fieldErrors.contact ? el.contact : null;
-      const first = Object.values(fieldErrors)[0];
-      if (target) fail(target, fieldErrors.name || fieldErrors.contact);
-      else el.error.textContent = first ? 'Не вдалося надіслати: ' + first : error.message;
+      errors.fromServer(error);
     }
   }
 }
