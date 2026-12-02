@@ -9,8 +9,6 @@
     "check": "node scripts/check-imports.mjs"
   },
   "devDependencies": {
-    "@fancyapps/ui": "5.0",
-    "swiper": "^11.2.10",
     "tailwindcss": "3.4.17"
   }
 }

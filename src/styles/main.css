@@ -1,7 +1,7 @@
 /* ==========================================================================
    PrompterMind — точка входу стилів
    Збирання: npm run build:css → css/main.css (Tailwind CLI, мініфіковано).
-   Один файл замість трьох запитів: Tailwind + стилі плагінів (Swiper, Fancybox) + власні стилі.
+   Один файл: Tailwind + власні стилі.
 
    Власні стилі — лише те, що Tailwind-утилітами не описати компактно
    або що є фірмовим «характером» бренду. Розмітка, відступи, кольори,
@@ -12,12 +12,10 @@
    Шляхи url() у partials пишуться відносно зібраного css/main.css (тобто ../assets/…).
    ========================================================================== */
 
-/* 1. Фреймворк і плагіни */
+/* 1. Фреймворк */
 @import 'tailwindcss/base';
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
-@import 'swiper/swiper-bundle.min.css';
-@import '@fancyapps/ui/dist/fancybox/fancybox.css';
 
 /* 2. Основа: дизайн-токени та глобальні правила */
 @import './base/tokens.css';
